@@ -1,0 +1,754 @@
+{
+  "version": 1,
+  "description": "",
+  "steps": [
+    {
+      "step": 1,
+      "questions": [
+        {
+          "questionNumber": 1,
+          "text": "ФИО кандидата",
+          "type": "string",
+          "required": true,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^[А-Яа-яЁё\\-\\s]+$"
+        }
+      ],
+      "title": "ФИО кандидата"
+    },
+    {
+      "step": 2,
+      "questions": [
+        {
+          "questionNumber": 2,
+          "text": "Пол",
+          "type": "select",
+          "required": false,
+          "source": "gender",
+          "source_type": "STATIC",
+          "validation": "^(Мужской|Женский)$"
+        }
+      ],
+      "title": "Пол"
+    },
+    {
+      "step": 3,
+      "questions": [
+        {
+          "questionNumber": 3,
+          "text": "Почта",
+          "type": "string",
+          "required": true,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        }
+      ],
+      "title": "Почта"
+    },
+    {
+      "step": 4,
+      "questions": [
+        {
+          "questionNumber": 4,
+          "text": "Телефон",
+          "type": "string",
+          "required": true,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^\\d+$"
+        }
+      ],
+      "title": "Телефон"
+    },
+    {
+      "step": 5,
+      "questions": [
+        {
+          "questionNumber": 5,
+          "text": "ЮЛ",
+          "type": "select",
+          "required": false,
+          "source": "legal_entities",
+          "source_type": "SQL",
+          "sql_query": "SELECT NULL as parent_guid, NULL as parent_value, organization as value, CAST(organization_guid as text) as guid FROM hr_demo.employees WHERE organization <> '' GROUP BY organization, organization_guid ORDER BY organization",
+          "validation": ".*"
+        }
+      ],
+      "title": "ЮЛ"
+    },
+    {
+      "step": 6,
+      "questions": [
+        {
+          "questionNumber": 6,
+          "text": "Дирекция",
+          "type": "select",
+          "required": false,
+          "source": "directorates",
+          "source_type": "SQL",
+          "sql_query": "SELECT CAST(organization_guid as text) as parent_guid, organization as parent_value, directorate as value, NULL as guid FROM hr_demo.employees WHERE organization <> '' AND directorate <> '' GROUP BY organization_guid, directorate, organization ORDER BY directorate",
+          "validation": ".*",
+          "dependsOn": {
+            "questionId": 50,
+            "expectedValue": null
+          }
+        }
+      ],
+      "title": "Дирекция"
+    },
+    {
+      "step": 7,
+      "questions": [
+        {
+          "questionNumber": 7,
+          "text": "Подразделение",
+          "type": "select",
+          "required": false,
+          "source": "departments",
+          "source_type": "SQL",
+          "sql_query": "SELECT control_position_parent as value, CAST(control_position_parent_guid as text) as guid, directorate as parent_value, NULL as parent_guid FROM hr_demo.employees WHERE control_position_parent <> '' AND directorate <> '' GROUP BY control_position_parent, control_position_parent_guid, directorate",
+          "validation": ".*",
+          "dependsOn": {
+            "questionId": 60,
+            "expectedValue": null
+          }
+        }
+      ],
+      "title": "Подразделение"
+    },
+    {
+      "step": 8,
+      "questions": [
+        {
+          "questionNumber": 8,
+          "text": "Должность",
+          "type": "select",
+          "required": false,
+          "source": "positions",
+          "source_type": "SQL",
+          "sql_query": "SELECT CAST(control_position_parent_guid as text) as parent_guid, control_position_parent as parent_value, position as value, CAST(position_guid as text) as guid FROM hr_demo.employees WHERE control_position_parent <> '' AND position <> '' GROUP BY control_position_parent_guid, control_position_parent, position, position_guid ORDER BY position",
+          "validation": ".*",
+          "dependsOn": {
+            "questionId": 70,
+            "expectedValue": null
+          }
+        }
+      ],
+      "title": "Должность"
+    },
+    {
+      "step": 9,
+      "questions": [
+        {
+          "questionNumber": 9,
+          "text": "Локация",
+          "type": "select",
+          "required": false,
+          "source": "locations",
+          "source_type": "SQL",
+          "sql_query": "SELECT NULL as parent_guid, NULL as parent_value, location as value, NULL as guid FROM hr_demo.employees WHERE location <> '' AND location IS NOT NULL GROUP BY location ORDER BY location",
+          "validation": ".*"
+        },
+        {
+          "questionNumber": 10,
+          "text": "График работы",
+          "type": "select",
+          "required": false,
+          "source": "work_schedules",
+          "source_type": "STATIC",
+          "validation": ".*"
+        }
+      ],
+      "title": "Локация / График работы"
+    },
+    {
+      "step": 10,
+      "questions": [
+        {
+          "questionNumber": 11,
+          "text": "Зона ответственности",
+          "type": "string",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": ".*"
+        }
+      ],
+      "title": "Зона ответственности"
+    },
+    {
+      "step": 11,
+      "questions": [
+        {
+          "questionNumber": 12,
+          "text": "Маршрут",
+          "type": "select",
+          "required": false,
+          "source": "routes",
+          "source_type": "SQL",
+          "sql_query": "SELECT CAST(position_guid as text) as parent_guid, position as parent_value, route as value, CAST(route_guid as text) as guid FROM hr_demo.employees WHERE route <> '' GROUP BY route, route_guid, position_guid, position ORDER BY route",
+          "validation": ".*",
+          "dependsOn": {
+            "questionId": 80,
+            "expectedValue": null
+          }
+        }
+      ],
+      "title": "Маршрут"
+    },
+    {
+      "step": 12,
+      "questions": [
+        {
+          "questionNumber": 13,
+          "text": "Подчинение",
+          "type": "select",
+          "required": false,
+          "source": "route_parents",
+          "source_type": "SQL",
+          "sql_query": "SELECT CAST(position_guid as text) as parent_guid, position as parent_value, chief_position as value, CAST(chief_position_guid as text) as guid FROM hr_demo.employees WHERE chief_position <> '' GROUP BY chief_position, chief_position_guid, position_guid, position ORDER BY chief_position",
+          "validation": ".*",
+          "dependsOn": {
+            "questionId": 80,
+            "expectedValue": null
+          }
+        }
+      ],
+      "title": "Подчинение"
+    },
+    {
+      "step": 13,
+      "questions": [
+        {
+          "questionNumber": 14,
+          "text": "Формат работы",
+          "type": "select",
+          "required": false,
+          "source": "work_formats",
+          "source_type": "STATIC",
+          "validation": ".*"
+        }
+      ],
+      "title": "Формат работы"
+    },
+    {
+      "step": 14,
+      "questions": [
+        {
+          "questionNumber": 15,
+          "text": "Тип договора",
+          "type": "select",
+          "required": true,
+          "source": "contract_types",
+          "source_type": "STATIC",
+          "validation": ".*"
+        },
+        {
+          "questionNumber": 16,
+          "text": "Взамен кого",
+          "type": "string",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": ".*"
+        }
+      ],
+      "title": "Тип договора / Взамен кого"
+    },
+    {
+      "step": 15,
+      "questions": [
+        {
+          "questionNumber": 17,
+          "text": "Срок действия договора (с)",
+          "type": "date",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^\\d{2}\\.\\d{2}\\.\\d{4}$"
+        },
+        {
+          "questionNumber": 18,
+          "text": "Срок действия договора (по)",
+          "type": "date",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^\\d{2}\\.\\d{2}\\.\\d{4}$"
+        }
+      ],
+      "title": "Срок действия договора (с) / Срок действия договора (по)"
+    },
+    {
+      "step": 16,
+      "questions": [
+        {
+          "questionNumber": 19,
+          "text": "Система мотивации",
+          "type": "select",
+          "required": true,
+          "source": "motivation_system",
+          "source_type": "STATIC",
+          "validation": ".*"
+        }
+      ],
+      "title": "Система мотивации"
+    },
+    {
+      "step": 17,
+      "questions": [
+        {
+          "questionNumber": 20,
+          "text": "Валюта",
+          "type": "select",
+          "required": false,
+          "source": "currency",
+          "source_type": "STATIC",
+          "validation": "^(Евро|Доллары|Рубли)$"
+        }
+      ],
+      "title": "Валюта"
+    },
+    {
+      "step": 18,
+      "questions": [
+        {
+          "questionNumber": 21,
+          "text": "Ставка",
+          "type": "select",
+          "required": false,
+          "source": "salary_types",
+          "source_type": "STATIC",
+          "validation": ".*"
+        }
+      ],
+      "title": "Ставка"
+    },
+    {
+      "step": 19,
+      "questions": [
+        {
+          "questionNumber": 22,
+          "text": "Ночные смены",
+          "type": "boolean",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^(true|false)$"
+        }
+      ],
+      "title": "Ночные смены"
+    },
+    {
+      "step": 20,
+      "questions": [
+        {
+          "questionNumber": 23,
+          "text": "Вредность",
+          "type": "boolean",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^(true|false)$"
+        }
+      ],
+      "title": "Вредность"
+    },
+    {
+      "step": 21,
+      "questions": [
+        {
+          "questionNumber": 24,
+          "text": "Оклад",
+          "type": "numeric",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^\\d+(\\.\\d+)?$"
+        },
+        {
+          "questionNumber": 25,
+          "text": "Тип оклада",
+          "type": "select",
+          "required": false,
+          "source": "salary_formats",
+          "source_type": "STATIC",
+          "validation": ".*"
+        }
+      ],
+      "title": "Оклад / Тип оклада"
+    },
+    {
+      "step": 22,
+      "questions": [
+        {
+          "questionNumber": 26,
+          "text": "РК",
+          "type": "select",
+          "required": false,
+          "source": "motivation_coeffs",
+          "source_type": "SQL",
+          "sql_query": "SELECT null as parent_guid, null as parent_value, city as value, null as guid FROM kaitenhr.motivation_coeffs WHERE city <> '' GROUP BY city ORDER BY city",
+          "validation": ".*"
+        }
+      ],
+      "title": "РК"
+    },
+    {
+      "step": 23,
+      "questions": [
+        {
+          "questionNumber": 27,
+          "text": "Доплата за категорию",
+          "type": "numeric",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^\\d+(\\.\\d+)?$"
+        }
+      ],
+      "title": "Доплата за категорию"
+    },
+    {
+      "step": 24,
+      "questions": [
+        {
+          "questionNumber": 28,
+          "text": "Тип премии",
+          "type": "select",
+          "required": false,
+          "source": "bonus_types",
+          "source_type": "STATIC",
+          "validation": ".*"
+        }
+      ],
+      "title": "Тип премии"
+    },
+    {
+      "step": 25,
+      "questions": [
+        {
+          "questionNumber": 29,
+          "text": "Квартальная премия",
+          "type": "select",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "STATIC",
+          "validation": "^\\d+(\\.\\d+)?$"
+        }
+      ],
+      "title": "Квартальная премия"
+    },
+    {
+      "step": 26,
+      "questions": [
+        {
+          "questionNumber": 30,
+          "text": "Годовая премия",
+          "type": "select",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "STATIC",
+          "validation": "^\\d+(\\.\\d+)?$"
+        }
+      ],
+      "title": "Годовая премия"
+    },
+    {
+      "step": 27,
+      "questions": [
+        {
+          "questionNumber": 31,
+          "text": "Условия на испытательный срок другие?",
+          "type": "boolean",
+          "required": true,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^(true|false)$"
+        }
+      ],
+      "title": "Условия на испытательный срок другие?"
+    },
+    {
+      "step": 28,
+      "questions": [
+        {
+          "questionNumber": 32,
+          "text": "Испытательный срок - Валюта",
+          "type": "select",
+          "required": false,
+          "source": "currency",
+          "source_type": "STATIC",
+          "validation": "^(Евро|Доллары|Рубли)$"
+        }
+      ],
+      "title": "Испытательный срок - Валюта"
+    },
+    {
+      "step": 29,
+      "questions": [
+        {
+          "questionNumber": 33,
+          "text": "Испытательный срок - Ставка",
+          "type": "select",
+          "required": false,
+          "source": "salary_types",
+          "source_type": "STATIC",
+          "validation": ".*"
+        }
+      ],
+      "title": "Испытательный срок - Ставка"
+    },
+    {
+      "step": 30,
+      "questions": [
+        {
+          "questionNumber": 34,
+          "text": "Испытательный срок - Оклад",
+          "type": "numeric",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^\\d+(\\.\\d+)?$"
+        },
+        {
+          "questionNumber": 35,
+          "text": "Испытательный срок - Тип оклада",
+          "type": "select",
+          "required": false,
+          "source": "salary_formats",
+          "source_type": "STATIC",
+          "validation": ".*"
+        }
+      ],
+      "title": "Испытательный срок - Оклад / Испытательный срок - Тип оклада"
+    },
+    {
+      "step": 31,
+      "questions": [
+        {
+          "questionNumber": 36,
+          "text": "Испытательный срок - Тип премии",
+          "type": "select",
+          "required": false,
+          "source": "bonus_types",
+          "source_type": "STATIC",
+          "validation": ".*"
+        }
+      ],
+      "title": "Испытательный срок - Тип премии"
+    },
+    {
+      "step": 32,
+      "questions": [
+        {
+          "questionNumber": 37,
+          "text": "Испытательный срок - Квартальная премия",
+          "type": "select",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "STATIC",
+          "validation": "^\\d+(\\.\\d+)?$"
+        }
+      ],
+      "title": "Испытательный срок - Квартальная премия"
+    },
+    {
+      "step": 33,
+      "questions": [
+        {
+          "questionNumber": 38,
+          "text": "Испытательный срок - Годовая премия",
+          "type": "select",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "STATIC",
+          "validation": "^\\d+(\\.\\d+)?$"
+        }
+      ],
+      "title": "Испытательный срок - Годовая премия"
+    },
+    {
+      "step": 34,
+      "questions": [
+        {
+          "questionNumber": 39,
+          "text": "Компенсация транспорта",
+          "type": "numeric",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^\\d+(\\.\\d+)?$"
+        }
+      ],
+      "title": "Компенсация транспорта"
+    },
+    {
+      "step": 35,
+      "questions": [
+        {
+          "questionNumber": 40,
+          "text": "Компенсация мобильной связи",
+          "type": "select",
+          "required": false,
+          "source": "mobile_compensation",
+          "source_type": "STATIC",
+          "validation": ".*"
+        }
+      ],
+      "title": "Компенсация мобильной связи"
+    },
+    {
+      "step": 36,
+      "questions": [
+        {
+          "questionNumber": 41,
+          "text": "Лимит по топливной карте или доплата за разъездной характер работы",
+          "type": "numeric",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^\\d+(\\.\\d+)?$"
+        }
+      ],
+      "title": "Лимит по топливной карте или доплата за разъездной характер работы"
+    },
+    {
+      "step": 37,
+      "questions": [
+        {
+          "questionNumber": 42,
+          "text": "Компенсация за использование корпоративного такси",
+          "type": "numeric",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^\\d+(\\.\\d+)?$"
+        }
+      ],
+      "title": "Компенсация за использование корпоративного такси"
+    },
+    {
+      "step": 38,
+      "questions": [
+        {
+          "questionNumber": 43,
+          "text": "Компенсация аренды квартиры",
+          "type": "numeric",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^\\d+(\\.\\d+)?$"
+        }
+      ],
+      "title": "Компенсация аренды квартиры"
+    },
+    {
+      "step": 39,
+      "questions": [
+        {
+          "questionNumber": 44,
+          "text": "Дополнительные условия",
+          "type": "string",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": ".*"
+        }
+      ],
+      "title": "Дополнительные условия"
+    },
+    {
+      "step": 40,
+      "questions": [
+        {
+          "questionNumber": 45,
+          "text": "Компенсация оргтехники",
+          "type": "numeric",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^\\d{2}\\.\\d{2}\\.\\d{4}$"
+        }
+      ],
+      "title": "Компенсация оргтехники"
+    },
+    {
+      "step": 41,
+      "questions": [
+        {
+          "questionNumber": 46,
+          "text": "Дата приема",
+          "type": "date",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^\\d{2}\\.\\d{2}\\.\\d{4}$"
+        }
+      ],
+      "title": "Дата приема"
+    },
+    {
+      "step": 42,
+      "questions": [
+        {
+          "questionNumber": 47,
+          "text": "ФИО HR BP",
+          "type": "select",
+          "required": false,
+          "source": "hr_bp_list",
+          "source_type": "STATIC",
+          "validation": ".*"
+        }
+      ],
+      "title": "ФИО HR BP"
+    },
+    {
+      "step": 43,
+      "questions": [
+        {
+          "questionNumber": 48,
+          "text": "ФИО руководителя",
+          "type": "string",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^[А-Яа-яЁё\\-\\s]+$"
+        }
+      ],
+      "title": "ФИО руководителя"
+    },
+    {
+      "step": 44,
+      "questions": [
+        {
+          "questionNumber": 49,
+          "text": "ФИО специалиста по кадрам",
+          "type": "string",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^[А-Яа-яЁё\\-\\s]+$"
+        }
+      ],
+      "title": "ФИО специалиста по кадрам"
+    },
+    {
+      "step": 45,
+      "questions": [
+        {
+          "questionNumber": 50,
+          "text": "Подчинение функциональное",
+          "type": "string",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": ".*"
+        }
+      ],
+      "title": "Подчинение функциональное"
+    }
+  ]
+}

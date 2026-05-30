@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уведомление о задержке согласования оффера</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .content {
+            padding: 30px;
+        }
+        .card-info {
+            background-color: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            border-top: 1px solid #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>⚠️ Требуется ваше внимание</h1>
+            <p>Оффер задержался на согласовании более {days_in_column} дней</p>
+        </div>
+        
+        <div class="content">
+            <h2>Добрый день!</h2>
+            
+            <div class="warning">
+                <strong>Внимание!</strong> Карточка кандидата находится в колонке "Оффер на согласовании" 
+                более <strong>{days_in_column} дней</strong>.
+            </div>
+            
+            <div class="card-info">
+                <h3>📋 Информация о кандидате:</h3>
+                <p><strong>Кандидат:</strong> {candidate_name}</p>
+                <p><strong>Должность:</strong> {position}</p>
+                <p><strong>Карточка:</strong> {card_title}</p>
+            </div>
+            
+            <p style="text-align: center;">
+                <a href="{kaiten_card_url}" class="cta-button" target="_blank">
+                    📋 Перейти к карточке
+                </a>
+            </p>
+            
+            <p style="color: #666; font-size: 14px;">
+                Это автоматическое уведомление.
+            </p>
+        </div>
+        
+        <div class="footer">
+            <p>С уважением,<br>
+            Система мониторинга Kaiten HR</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "HR Аддон",
+  "version": "2.1.0",
+  "description": "HR анкетирование для Kaiten с кастомными полями",
+  "author": "HR Team",
+  "settings": {
+    "url": "/hr-settings.html?v=2.1.0",
+    "title": "Настройки HR анкетирования"
+  },
+  "customFields": [
+    {
+      "key": "hr_questionnaire",
+      "title": "HR Анкетирование",
+      "description": "Здесь будет полноценная форма анкетирования",
+      "url": "/hr-questionnaire.html?v=2.1.0",
+      "icon": "📝",
+      "types": ["card"]
+    }
+  ]
+}

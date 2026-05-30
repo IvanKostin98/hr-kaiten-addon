@@ -1,0 +1,383 @@
+{
+  "version": 1,
+  "description": "Сокращенная HR анкета для быстрого онбординга",
+  "steps": [
+    {
+      "step": 10,
+      "questions": [
+        {
+          "questionNumber": 10,
+          "text": "ФИО руководителя",
+          "type": "select",
+          "required": true,
+          "source": "employees",
+          "source_type": "SQL",
+          "sql_query": "select null as parent_guid, null as parent_value, employee as value, CAST(employee_guid as text) as guid from hr_demo.employees where email <> '' and employee is not null",
+          "validation": "^[А-Яа-яЁё\\-\\s]+$"
+        },
+        {
+          "questionNumber": 20,
+          "text": "Эл. почта рук-ля",
+          "type": "select",
+          "required": true,
+          "source": "employee_mails",
+          "source_type": "SQL",
+          "sql_query": "select CAST(employee_guid as text) as parent_guid, employee as parent_value, email as value, NULL as guid from hr_demo.employees where email <> '' and employee is not null",
+          "validation": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "dependsOn": {
+            "questionId": 10,
+            "expectedValue": null
+          }
+        }
+      ],
+      "title": "ФИО руководителя/эл. почта"
+    },
+    {
+      "step": 20,
+      "questions": [
+        {
+          "questionNumber": 30,
+          "text": "ФИО HRBP",
+          "type": "select",
+          "required": true,
+          "source": "HRBP_employees",
+          "source_type": "SQL",
+          "sql_query": "select null as parent_guid, null as parent_value, employee as value, cast(employee_guid as text) as guid\nfrom hr_demo.employees\nwhere email <> ''\n  and employee is not null\n and position_parent in ('HR Department')",
+          "validation": "^[А-Яа-яЁё\\-\\s]+$"
+        },
+        {
+          "questionNumber": 40,
+          "text": "Эл. почта HRBP",
+          "type": "select",
+          "required": true,
+          "source": "HRBP_employee_mails",
+          "source_type": "SQL",
+          "sql_query": "select CAST(employee_guid as text) as parent_guid, employee as parent_value, email as value, NULL as guid from hr_demo.employees where email <> '' and employee is not null and control_position_parent_guid = '00000000-0000-0000-0000-000000000001' and position_parent in ('HR Department')",
+          "validation": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "dependsOn": {
+            "questionId": 30,
+            "expectedValue": null
+          }
+        }
+      ],
+      "title": "HRBP"
+    },
+    {
+      "step": 30,
+      "questions": [
+        {
+          "questionNumber": 50,
+          "text": "Подразделение",
+          "type": "select",
+          "required": true,
+          "source": "departments",
+          "source_type": "SQL",
+          "sql_query": "SELECT NULL as parent_guid, NULL as parent_value, control_position_parent as value, CAST(control_position_parent_guid as text) as guid FROM hr_demo.employees WHERE control_position_parent <> '' GROUP BY control_position_parent, control_position_parent_guid ORDER BY control_position_parent",
+          "validation": ".*"
+        }
+      ],
+      "title": "Подразделение"
+    },
+    {
+      "step": 40,
+      "questions": [
+        {
+          "questionNumber": 60,
+          "text": "Должность",
+          "type": "select",
+          "required": true,
+          "source": "positions",
+          "source_type": "SQL",
+          "sql_query": "SELECT CAST(control_position_parent_guid as text) as parent_guid, control_position_parent as parent_value, position as value, CAST(position_guid as text) as guid FROM hr_demo.employees WHERE control_position_parent <> '' AND position <> '' GROUP BY control_position_parent_guid, control_position_parent, position, position_guid ORDER BY position",
+          "validation": ".*",
+          "dependsOn": {
+            "questionId": 50,
+            "expectedValue": null
+          }
+        }
+      ],
+      "title": "Должность"
+    },
+    {
+      "step": 50,
+      "questions": [
+        {
+          "questionNumber": 70,
+          "text": "ФИО кандидата",
+          "type": "string",
+          "required": true,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^[А-Яа-яЁё\\-\\s]+$"
+        }, 
+        {
+          "questionNumber": 80,
+          "text": "Email кандидата",
+          "type": "string",
+          "required": true,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "dependsOn": {
+            "questionId": 70,
+            "expectedValue": null
+          }
+        }
+      ],
+      "title": "Кандидат"
+    },
+    {
+      "step": 60,
+      "questions": [
+        {
+          "questionNumber": 90,
+          "text": "Телефон кандидата",
+          "type": "string",
+          "required": true,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^\\d+$"
+        }
+      ],
+      "title": "Телефон кандидата"
+    },
+    {
+      "step": 70,
+      "questions": [
+        {
+          "questionNumber": 100,
+          "text": "ФИО рекрутера",
+          "type": "select",
+          "required": true,
+          "source": "recruitment_employees",
+          "source_type": "SQL",
+          "sql_query": "select null as parent_guid, null as parent_value, employee as value, CAST(employee_guid as text) as guid from hr_demo.employees where email <> '' and employee is not null and position_parent in ('HR Department')",
+          "validation": "^[А-Яа-яЁё\\-\\s]+$"
+        },
+        {
+          "questionNumber": 110,
+          "text": "Email рекрутера",
+          "type": "select",
+          "required": true,
+          "source": "recruitment_employee_mails",
+          "source_type": "SQL",
+          "sql_query": "select CAST(employee_guid as text) as parent_guid, employee as parent_value, email as value, NULL as guid from hr_demo.employees where email <> '' and employee is not null and position_parent in ('HR Department')",
+          "validation": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "dependsOn": {
+            "questionId": 100,
+            "expectedValue": null
+          }
+        }
+      ],
+      "title": "Рекрутер"
+    },
+    {
+      "step": 75,
+      "questions": [
+        {
+          "questionNumber": 112,
+          "text": "ФИО кадровика",
+          "type": "select",
+          "required": true,
+          "source": "HR_employee",
+          "source_type": "SQL",
+          "sql_query": "select null as parent_guid, null as parent_value, employee as value, CAST(employee_guid as text) as guid from hr_demo.employees where email <> '' and employee is not null and position_parent in ('HR Administration Department')",
+          "validation": "^[А-Яа-яЁё\\-\\s]+$"
+        },
+        {
+          "questionNumber": 113,
+          "text": "Email кадровика",
+          "type": "select",
+          "required": true,
+          "source": "HR_employee_mails",
+          "source_type": "SQL",
+          "sql_query": "select CAST(employee_guid as text) as parent_guid, employee as parent_value, email as value, NULL as guid from hr_demo.employees where email <> '' and employee is not null and position_parent in ('HR Administration Department')",
+          "validation": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "dependsOn": {
+            "questionId": 112,
+            "expectedValue": null
+          }
+        }
+      ],
+      "title": "Кадровик"
+    },
+    {
+      "step": 80,
+      "questions": [
+        {
+          "questionNumber": 120,
+          "text": "Дата выхода",
+          "type": "date",
+          "required": true,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^(\\d{2}\\.\\d{2}\\.\\d{4}|\\d{4}-\\d{2}-\\d{2})$"
+        }
+      ],
+      "title": "Дата выхода"
+    },
+    {
+      "step": 90,
+      "questions": [
+        {
+          "questionNumber": 130,
+          "text": "Нужно ли оборудование",
+          "type": "select",
+          "required": true,
+          "source": "equipment_needed",
+          "source_type": "MANUAL",
+          "validation": "^(Да|Нет)$",
+           "list_values": [
+            {"value": "Да", "sort_order": 1},
+            {"value": "Нет", "sort_order": 2}
+           ]
+        }
+      ],
+      "title": "Оборудование"
+    },
+    {
+      "step": 100,
+      "questions": [
+        {
+          "questionNumber": 140,
+          "text": "Тип оборудования",
+          "type": "multiselect",
+          "required": false,
+          "source": "equipment_types",
+          "source_type": "STATIC",
+          "validation": ".*",
+          "list_values": [
+            {"value": "Ноутбук", "sort_order": 1},
+            {"value": "Монитор (1 шт)", "sort_order": 21},
+            {"value": "Монитор (2 шт)", "sort_order": 22},
+            {"value": "Клавиатура", "sort_order": 3},
+            {"value": "Мышь", "sort_order": 4},
+            {"value": "Гарнитура", "sort_order": 5},
+            {"value": "Веб-камера", "sort_order": 6},
+            {"value": "Док-станция", "sort_order": 7},
+            {"value": "Мобильный телефон", "sort_order": 8}
+          ]
+        }
+      ],
+      "title": "Тип оборудования",
+      "skipping": {
+        "filter_question_num": 130,
+        "filter_question_values": ["true"]
+      }
+    },
+    {
+      "step": 110,
+      "questions": [
+        {
+          "questionNumber": 150,
+          "text": "Тип трудоустройства",
+          "type": "select",
+          "required": true,
+          "source": "employment_types",
+          "source_type": "STATIC",
+          "validation": ".*",
+          "list_values": [
+            {"value": "ТД", "sort_order": 1},
+            {"value": "ГПД", "sort_order": 2},
+            {"value": "Временный перевод", "sort_order": 3},
+            {"value": "Совместительство внутреннее", "sort_order": 4},
+            {"value": "Совместительство внешнее", "sort_order": 5}
+          ]
+        }
+      ],
+      "title": "Тип трудоустройства"
+    },
+    {
+      "step": 120,
+      "questions": [
+        {
+          "questionNumber": 160,
+          "text": "Локация",
+          "type": "select",
+          "required": true,
+          "source": "locations",
+          "source_type": "SQL",
+          "sql_query": "SELECT NULL as parent_guid, NULL as parent_value, location as value, NULL as guid FROM hr_demo.employees WHERE location <> '' AND location IS NOT NULL GROUP BY location ORDER BY location",
+          "validation": ".*"
+        }
+      ],
+      "title": "Локация"
+    },
+    {
+      "step": 140,
+      "questions": [
+        {
+          "questionNumber": 180,
+          "text": "Режим работы",
+          "type": "select",
+          "required": true,
+          "source": "work_mode",
+          "source_type": "STATIC",
+          "validation": "^(Офисный|Удаленный|Комбинированный)$",
+           "list_values": [
+            {"value": "Офисный", "sort_order": 1},
+            {"value": "Удаленный", "sort_order": 2},
+            {"value": "Комбинированный", "sort_order": 3}
+           ]
+        }
+      ],
+      "title": "Режим работы"
+    },
+    {
+      "step": 150,
+      "questions": [
+        {
+          "questionNumber": 190,
+          "text": "Нуженна ли компенсация питания",
+          "type": "select",
+          "required": true,
+          "source": "food_compensation_needed",
+          "source_type": "MANUAL",
+          "validation": "^(Да|Нет)$",
+           "list_values": [
+            {"value": "Да", "sort_order": 1},
+            {"value": "Нет", "sort_order": 2}
+           ]
+        }
+      ],
+      "title": "Компенсация питания"
+    },
+    {
+      "step": 160,
+      "questions": [
+        {
+          "questionNumber": 200,
+          "text": "Укажите функцию (тег)",
+          "type": "select",
+          "required": true,
+          "source": "function_tag",
+          "source_type": "STATIC",
+          "validation": ".*",
+          "list_values": [
+            {"value": "Завод A", "sort_order": 1},
+            {"value": "Завод B", "sort_order": 2},
+            {"value": "Индирект", "sort_order": 3},
+            {"value": "Коммерция", "sort_order": 4},
+            {"value": "Админы", "sort_order": 5}
+          ]
+        }
+      ],
+      "title": "Функция (тег)"
+    },
+    {
+      "step": 170,
+      "questions": [
+        {
+          "questionNumber": 210,
+          "text": "Эл. почта новичка",
+          "type": "string",
+          "required": false,
+          "source": "manual_input",
+          "source_type": "MANUAL",
+          "validation": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        }
+      ],
+      "title": "Эл. почта новичка"
+    }
+  ]
+}

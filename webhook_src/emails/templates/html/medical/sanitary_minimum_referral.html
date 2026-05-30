@@ -1,0 +1,57 @@
+<!--
+    Шаблон письма: Направление на сан. минимум
+    
+    Используется для отправки официального направления на лекцию по санитарному минимуму.
+    
+    Переменные:
+    - candidate_name: ФИО кандидата
+    - recruiter_name: ФИО рекрутера
+    
+    Тема письма: "Направление на медосмотр от Example Company"
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body style="margin: 0; padding: 0; 
+    background-color: #f5f7fa;">
+    <div class="email-wrapper" style="background-color: rgba(255, 255, 255, 0.95);">
+        <!-- Шапка -->
+        <div class="header">
+            <h1 class="main-title">Направление</h1>
+            <p class="subtitle">на санитарный минимум</p>
+        </div>        
+        <!-- Основной контент -->
+        <div class="content">
+            <p class="greeting">Добрый день!</p>
+            
+            <div class="info-box">
+                <p class="info-item">
+                    Для прохождения лекции по сан. минимуму направлен кандидат <strong>{candidate_name}</strong>.
+                </p>
+            </div>
+            
+            <p class="text-block">
+                Направление во вложении.
+            </p>
+            
+            <div class="contact-block">
+                <p class="contact-name">С уважением,</p>
+                <p class="contact-name">{recruiter_name}</p>
+                <p class="contact-role">HR-специалист Example Company</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+        
+        <!-- Простой футер -->
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>

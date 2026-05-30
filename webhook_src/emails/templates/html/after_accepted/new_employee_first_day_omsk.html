@@ -1,0 +1,85 @@
+<!--
+    Шаблон письма: Информация о первом рабочем дне (Example Office Omsk)
+    
+    Переменные:
+    - candidate_first_name, candidate_name, start_date, position, arrival_time,
+    - hr_name, kdp_specialist, manager_name, hrbp_name, recruiter_name
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body style="margin: 0; padding: 0; 
+    background-color: #f5f7fa;">
+    <div class="email-wrapper" style="background-color: rgba(255, 255, 255, 0.95);">
+        <div class="header">
+            <h1 class="main-title">Добро пожаловать в Example Corp!</h1>
+        </div>        
+        <div class="content">
+            <p class="greeting">Привет, {candidate_first_name}!</p>
+            
+            <p class="text-block">
+                Завтра начинается твой путь в Example Company. Искренне рады, что ты с нами!
+            </p>
+            
+            <p class="text-block">
+                Мы ждём тебя в <span style="color: red;">{arrival_time}*здесь каждый рекрутер должен вставить время</span> в офисе по адресу: г. Примерск, ул. Примерная, 1, БЦ Example, 5 этаж.
+            </p>
+            
+            <p class="text-block">
+                Обязательно возьми с собой паспорт - пригодится для получения разового пропуска. Постоянный будет готов в течение недели.
+            </p>
+            
+            <p class="text-block">
+                <strong>Контакт для связи в день старта:</strong><br>
+                Если вдруг утром возникнут срочные вопросы можешь позвонить мне по телефону: [+7 XXX XXX-XX-XX], {recruiter_name}. Я буду на связи.
+            </p>
+            
+            <p class="text-block">
+                📅 <strong>Наш план на завтра:</strong>
+            </p>
+            <p class="text-block">
+                Тебя встретит твой HR и проведёт экскурсию по офису.
+            </p>
+            <p class="text-block">
+                Специалист по кадрам, {kdp_specialist}, поможет оформить все кадровые документы.
+            </p>
+            <p class="text-block">
+                Выдадим технику и доступы ко всем необходимым системам. Важно! Проверь, пожалуйста, SMS на телефоне — тебе придет логин и временный пароль для входа. Если сообщения нет — напиши мне.
+            </p>
+            <p class="text-block">
+                Твой руководитель, {manager_name}, познакомит тебя с командой и наставником.
+            </p>
+            
+            <p class="text-block">
+                🛠 <strong>Небольшая «разминка» перед стартом (по желанию)</strong><br>
+                Чтобы завтра было ещё комфортнее, ты можешь заранее немного погрузиться в контекст. Это совершенно не обязательно, но может помочь быстрее освоиться:
+            </p>
+            <ul class="text-block">
+                <li>Загляни на наш официальный сайт <a href="https://www.example.com/" style="color: #007bff;" target="_blank">https://www.example.com/</a>, чтобы узнать больше о компании, наших ценностях и последних новостях.</li>
+                <li>Запиши любые вопросы, которые уже пришли тебе в голову — завтра мы с удовольствием на них ответим!</li>
+            </ul>
+            
+            <p class="text-block" style="margin-top: 20px;">
+                С самыми тёплыми ожиданиями завтрашнего дня,
+            </p>
+            
+            <div class="contact-block">
+                <p class="contact-name">С уважением,</p>
+                <p class="contact-name">{recruiter_name}</p>
+                <p class="contact-role">HR-специалист Example Company</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>

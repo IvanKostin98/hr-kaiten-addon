@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>employee-email-filler — для пользователей</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { --bg: #0f0f1a; --surface: #1a1a2e; --text: #e2e8f0; --text-muted: rgba(226,232,240,0.7); --accent: #38bdf8; --accent-dim: rgba(56,189,248,0.4); --green: #22c55e; --border: rgba(255,255,255,0.08); }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); min-height: 100vh; margin: 0; color: var(--text); overflow-x: hidden; }
+    .bg-glow { position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(ellipse 60% 50% at 50% 0%, var(--accent-dim) 0%, transparent 50%); pointer-events: none; z-index: 0; }
+    .container { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .back { display: inline-block; margin-bottom: 1rem; color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+    .back:hover { text-decoration: underline; }
+    h1 { font-size: 1.75rem; color: #fff; margin-bottom: 0.5rem; }
+    .badge { display: inline-block; background: var(--green); color: #0f0f1a; font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 6px; margin-left: 0.5rem; font-weight: 600; }
+    .lead { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.75rem; line-height: 1.6; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.35rem 1.5rem; margin-bottom: 1rem; transition: border-color 0.2s, box-shadow 0.2s; }
+    .card:hover { border-color: var(--accent-dim); box-shadow: 0 0 24px rgba(56,189,248,0.08); }
+    .card h2 { font-size: 1.05rem; color: var(--accent); margin: 0 0 0.6rem 0; font-weight: 600; }
+    .card p { margin: 0; line-height: 1.65; color: var(--text-muted); font-size: 0.98rem; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .card { animation: fadeIn 0.35s ease-out backwards; }
+    .card:nth-child(1) { animation-delay: 0.05s; } .card:nth-child(2) { animation-delay: 0.1s; } .card:nth-child(3) { animation-delay: 0.15s; } .card:nth-child(4) { animation-delay: 0.2s; } .card:nth-child(5) { animation-delay: 0.25s; }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="container">
+    <a class="back" href="index.html">← К списку сервисов</a>
+    <h1>employee-email-filler <span class="badge">compose</span></h1>
+    <p class="lead">Подставляет в карточки онбординга почту новичка, если она ещё не заполнена: ищет её по ФИО (и руководителю) в корпоративной базе и записывает в поле «Эл. почта новичка» — чтобы не копировать вручную и не ошибаться.</p>
+
+    <div class="card">
+      <h2>Что делает для людей</h2>
+      <p>В карточке онбординга есть поле «Эл. почта новичка». Часто его забывают заполнить или заполняют позже. Сервис периодически просматривает карточки онбординга и, если почта пустая, ищет её в корпоративной базе по ФИО кандидата (и при необходимости по руководителю) и сам подставляет в карточку. Рекрутеру не нужно искать почту и вручную вбивать — система сделает это сама.</p>
+    </div>
+
+    <div class="card">
+      <h2>Для кого это</h2>
+      <p>Для рекрутеров и HR: меньше ручного ввода, меньше опечаток. Для процессов, которые завязаны на почту новичка (письма, доступы и т.д.): поле заполнено вовремя и корректно.</p>
+    </div>
+
+    <div class="card">
+      <h2>Зачем это нужно</h2>
+      <p>Чтобы не зависеть от того, успел ли кто-то вручную указать почту в карточке. Как только новичок появляется в корпоративной базе, система может подтянуть его почту в Kaiten — и дальше по ней уже можно отправлять письма или настраивать доступы.</p>
+    </div>
+
+    <div class="card">
+      <h2>Как это выглядит в работе</h2>
+      <p>Пользователь открывает карточку онбординга — поле «Эл. почта новичка» уже заполнено (если сотрудник есть в базе и почта найдена). Если поле было пустым, сервис заполнил его при очередной проверке. Никаких действий от пользователя не требуется.</p>
+    </div>
+
+    <div class="card">
+      <h2>Кратко</h2>
+      <p>«Автозаполнение почты новичка»: по ФИО (и руководителю) ищет почту в корпоративной базе и подставляет её в поле «Эл. почта новичка» в карточке онбординга. Так поле не остаётся пустым и не заполняется вручную с ошибками.</p>
+    </div>
+  </div>
+</body>
+</html>

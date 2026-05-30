@@ -1,0 +1,87 @@
+flowchart LR
+    %% Поток слева направо: R1 → R3 → R4 → R2. Короткие подписи.
+
+    subgraph R1["1. ИСТОЧНИКИ"]
+        direction LR
+        Kaiten["🎯 Kaiten"]
+        YandexFormSrc["📝 Yandex Form"]
+    end
+
+    subgraph R3["3. НАШИ СЕРВИСЫ"]
+        direction LR
+        YandexFormSvc["📋 yandex-form"]
+        KaitenAddon["🧩 kaiten-addon"]
+        LogToBd["📝 log-to-bd"]
+        CardMonitor["👁️ card-monitor"]
+        CardAutomove["🔄 card-automove"]
+        EmployeeEmailFiller["📧 employee-email-filler"]
+        KaitenWebhook["⚡ kaiten-webhook"]
+    end
+
+    subgraph R4["4. ВНЕШНИЕ СИСТЕМЫ"]
+        direction LR
+        KaitenAPI["🔌 Kaiten API"]
+        YandexMail["📬 Яндекс.Почта"]
+        YandexCalendar["📅 Яндекс.Календарь"]
+        User["👤 Пользователь"]
+    end
+
+    subgraph R2["2. ИНФРАСТРУКТУРА"]
+        direction LR
+        GoProxy["🚀 Go Proxy"]
+        Kafka["📡 Kafka"]
+        PostgreSQL[("📊 PostgreSQL")]
+        Airflow["🌀 Airflow"]
+        ITSMSystem["🛠️ ITSM"]
+    end
+
+    %% Связи. Короткие подписи.
+    Kaiten -->|webhooks| GoProxy
+    YandexFormSrc -->|формы| GoProxy
+    GoProxy -->|events| Kafka
+
+    Kafka -->|карточки| KaitenWebhook
+    Kafka -->|формы| YandexFormSvc
+
+    KaitenWebhook -->|REST| KaitenAPI
+    KaitenWebhook -->|встречи| YandexCalendar
+    KaitenWebhook -->|письма| YandexMail
+    KaitenWebhook -->|заявки| ITSMSystem
+    KaitenWebhook -->|отложенно| Airflow
+    Airflow -->|отправка| YandexMail
+
+    KaitenAddon ---> PostgreSQL
+    LogToBd --->|логи| PostgreSQL
+
+    EmployeeEmailFiller -->|API| KaitenAddon
+    EmployeeEmailFiller -->|карточки| KaitenAPI
+
+    CardMonitor -->|карточки| KaitenAPI
+    CardMonitor -->|напоминания| YandexMail
+
+    CardAutomove -->|перемещение| KaitenAPI
+
+    KaitenWebhook -.->|логи| LogToBd
+    YandexFormSvc -.-> LogToBd
+    KaitenAddon -.-> LogToBd
+    CardMonitor -.-> LogToBd
+    CardAutomove -.-> LogToBd
+    EmployeeEmailFiller -.-> LogToBd
+
+    YandexMail --> User
+    YandexCalendar --> User
+    ITSMSystem --> User
+
+    %% Стили
+    classDef composeService fill:#dcfcdc,stroke:#22c55e,stroke-width:2px,color:#166534
+    class KaitenWebhook,KaitenAddon,YandexFormSvc,LogToBd,CardMonitor,CardAutomove,EmployeeEmailFiller composeService
+
+    classDef externalSystem fill:#e9d5ff,stroke:#a78bfa,stroke-width:1px,color:#5b21b6
+    class YandexMail,YandexCalendar,KaitenAPI,User externalSystem
+
+    classDef infra fill:#e2e8f0,stroke:#64748b,stroke-width:1px,color:#1e293b
+    class GoProxy,Kafka,Airflow,ITSMSystem infra
+    class PostgreSQL fill:#cbd5e1,stroke:#475569,color:#0f172a
+
+    classDef source fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#92400e
+    class Kaiten,YandexFormSrc source

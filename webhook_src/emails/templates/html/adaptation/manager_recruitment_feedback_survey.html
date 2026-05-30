@@ -1,0 +1,84 @@
+<!--
+    Шаблон письма: Опрос-рефлексия руководителя по завершенному найму
+    
+    Используется для сбора обратной связи от руководителя после завершения процесса найма.
+    
+    Переменные:
+    - manager_name: Имя руководителя
+    - recruiter_name: ФИО рекрутера
+    
+    Тема письма: "Обратная связь по завершенному найму"
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body style="margin: 0; padding: 0; 
+    background-color: #f5f7fa;">
+    <div class="email-wrapper" style="background-color: rgba(255, 255, 255, 0.95);">
+        <!-- Шапка -->
+        <div class="header">
+            <h1 class="main-title">Опрос-рефлексия</h1>
+            <p class="subtitle">по завершенному найму</p>
+        </div>
+        
+        <!-- Основной контент -->
+        <div class="content">
+            <p class="greeting">{manager_name}, добрый день.</p>
+            
+            <p class="text-block">
+                Время от времени полезно подводить итоги — особенно когда речь идет о важных кадровых решениях.
+                Предлагаем вам небольшой, но важный инструмент- опрос-рефлексию по завершенному найму.
+            </p>
+            
+            <p class="text-block">
+                <strong>Зачем это нужно?</strong><br>
+                Это возможность для вас, как для руководителя, оценить качество своего выбора и проанализировать процесс подбора.
+            </p>
+            
+            <div class="info-box">
+                <p class="info-box-title">📊 <strong>Ответы на эти вопросы помогут понять:</strong></p>
+                <ul>
+                    <li>Насколько точен был выбор кандидата?</li>
+                    <li>Что в процессе сработало идеально, а что можно улучшить в следующий раз?</li>
+                    <li>Как этот опыт может помочь в будущих наймах?</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <p class="info-box-title">🎯 <strong>Это также поможет нам, HR:</strong></strong></p>
+                <ul>
+                    <li>Точно понять ваши ожидания и критерии успеха для роли.</li>
+                    <li>Увидеть процесс найма с вашей стороны и закрыть пробелы.</li>
+                    <li>Настроить инструменты подбора так, чтобы они лучше работали именно для вас и вашей команды.</li>
+                </ul>
+            </div>
+            
+            <p class="text-block">
+                Опрос займет всего 5 минут. <a href="https://forms.example.com/survey/recruitment-feedback" target="_blank">Ссылка</a> для заполнения.
+            </p>
+            
+            <p class="text-block">
+                Заранее благодарим вас за уделенное время и ценный вклад в развитие наших HR-процессов.
+            </p>
+            
+            <div class="contact-block">
+                <p class="contact-name">С уважением,</p>
+                <p class="contact-name">{recruiter_name}</p>
+                <p class="contact-role">HR-специалист Example Company</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+        
+        <!-- Простой футер -->
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!--
+    Шаблон письма: Напоминание о статусе кандидата
+    
+    Используется для напоминания о необходимости обновить статус кандидата.
+    
+    Переменные:
+    - определяются в коде
+    
+    Тема письма: определяется в коде
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="company-name">EXAMPLE COMPANY</div>
+            <div class="company-tagline">HR automation demo</div>
+        </div>
+        
+        <div class="content">
+            <div class="greeting">Напоминание о статусе кандидата</div>
+            
+            <div class="offer-details">
+                <div class="position">{candidate_name}</div>
+                <div class="company">Находится на этапе "{stage_name}" более 3 дней</div>
+            </div>
+
+            <p>Кандидат <strong>{candidate_name}</strong> на позицию <strong>{position}</strong> находится в колонке <strong>"{stage_name}"</strong> уже более 3 дней.</p>
+            
+            <p><strong>Просьба проверить статус и принять необходимые действия.</strong></p>
+            
+            <div class="steps">
+                <p><strong>Ссылки:</strong></p>
+                <ul>
+                    <li><a href="{kaiten_card_url}">Карточка кандидата в Кайтен</a></li>
+                    <li><a href="mailto:{candidate_email}">Написать кандидату ({candidate_email})</a></li>
+                    <li><a href="mailto:{hr_email}">Связаться с HR ({hr_name})</a></li>
+                </ul>
+            </div>
+
+            <div class="contact-person">
+                <div class="hr-name">{sender_name}</div>
+                <div class="hr-role">{sender_role} | Example Company</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="contact-email">{sender_email}</div>
+            <div>Example Company</div>
+            <div class="copyright">Example Company</div>
+        </div>
+    </div>
+</body>
+</html>

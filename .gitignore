@@ -1,0 +1,61 @@
+# Окружение
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# Логи и runtime-данные
+logs/
+*.log
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+
+# Секреты и локальные переопределения
+*.pem
+*.key
+credentials.json
+
+# Сгенерированное / временное
+*.tmp
+temp/
+tmp/
+
+# Node (если используется во frontend-инструментах)
+node_modules/
+
+# Временные выходы Word/email
+**/templates/files/*_filled_*
+
+# Брендинг писем (добавляйте локально; не коммитьте реальные логотипы)
+webhook_src/emails/templates/images/*
+!webhook_src/emails/templates/images/.gitkeep
+webhook_src/emails/templates/files/*.docx
+webhook_src/emails/templates/files/*.pdf
+webhook_src/emails/templates/files/*.pptx
+webhook_src/services/job_offer/pattern_files/*.pptx

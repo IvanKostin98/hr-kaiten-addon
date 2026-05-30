@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kaiten-addon — для пользователей</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { --bg: #0f0f1a; --surface: #1a1a2e; --text: #e2e8f0; --text-muted: rgba(226,232,240,0.7); --accent: #38bdf8; --accent-dim: rgba(56,189,248,0.4); --green: #22c55e; --border: rgba(255,255,255,0.08); }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); min-height: 100vh; margin: 0; color: var(--text); overflow-x: hidden; }
+    .bg-glow { position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(ellipse 60% 50% at 50% 0%, var(--accent-dim) 0%, transparent 50%); pointer-events: none; z-index: 0; }
+    .container { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .back { display: inline-block; margin-bottom: 1rem; color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+    .back:hover { text-decoration: underline; }
+    h1 { font-size: 1.75rem; color: #fff; margin-bottom: 0.5rem; }
+    .badge { display: inline-block; background: var(--green); color: #0f0f1a; font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 6px; margin-left: 0.5rem; font-weight: 600; }
+    .lead { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.75rem; line-height: 1.6; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.35rem 1.5rem; margin-bottom: 1rem; transition: border-color 0.2s, box-shadow 0.2s; }
+    .card:hover { border-color: var(--accent-dim); box-shadow: 0 0 24px rgba(56,189,248,0.08); }
+    .card h2 { font-size: 1.05rem; color: var(--accent); margin: 0 0 0.6rem 0; font-weight: 600; }
+    .card p { margin: 0; line-height: 1.65; color: var(--text-muted); font-size: 0.98rem; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .card { animation: fadeIn 0.35s ease-out backwards; }
+    .card:nth-child(1) { animation-delay: 0.05s; } .card:nth-child(2) { animation-delay: 0.1s; } .card:nth-child(3) { animation-delay: 0.15s; } .card:nth-child(4) { animation-delay: 0.2s; } .card:nth-child(5) { animation-delay: 0.25s; }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="container">
+    <a class="back" href="index.html">← К списку сервисов</a>
+    <h1>kaiten-addon <span class="badge">compose</span></h1>
+    <p class="lead">HR-аддон внутри Kaiten: опросы и анкеты прямо в карточке, настройки борда под ваши процессы. Всё открывается в Kaiten без перехода в другие системы — один интерфейс для работы с кандидатами и новичками.</p>
+
+    <div class="card">
+      <h2>Что делает для людей</h2>
+      <p>В карточке кандидата или новичка в Kaiten появляется блок с опросом или анкетой: вопросы, варианты ответов, поле «Эл. почта новичка» и т.д. Заполнять можно прямо в Kaiten. Для каждого борда можно настроить свой набор вопросов и привязать анкету к доске — так рекрутеры и HR работают в привычном интерфейсе, без лишних вкладок и форм в других сервисах.</p>
+    </div>
+
+    <div class="card">
+      <h2>Для кого это</h2>
+      <p>Для рекрутеров и HR: всё в одной карточке — и задача, и анкета, и данные. Для руководителей: удобно смотреть ответы и прогресс по новичку. Для кандидатов и новичков: опросы приходят в контексте карточки в Kaiten, процесс понятен.</p>
+    </div>
+
+    <div class="card">
+      <h2>Зачем это нужно</h2>
+      <p>Чтобы не плодить отдельные формы и таблицы: анкеты и опросы живут внутри Kaiten, привязаны к карточкам и бордам. Единая точка входа — меньше переключений, меньше потерь данных и путаницы.</p>
+    </div>
+
+    <div class="card">
+      <h2>Как это выглядит в работе</h2>
+      <p>Пользователь открывает карточку в Kaiten — в ней отображается блок аддона: вопросы, поля для ответов, при необходимости — уже заполненная почта новичка (если её подставил employee-email-filler). Заполнил ответы — они сохраняются и видны в карточке. Настройки «какая анкета на каком борде» задаются один раз — дальше всё работает автоматически.</p>
+    </div>
+
+    <div class="card">
+      <h2>Кратко</h2>
+      <p>«HR-виджет в Kaiten»: опросы, анкеты и поле «Эл. почта новичка» прямо в карточке. Настраивается под борд, открывается в Kaiten без перехода в другие системы. Удобно и для рекрутеров, и для процессов, которые используют эти данные (в том числе автозаполнение почты).</p>
+    </div>
+  </div>
+</body>
+</html>

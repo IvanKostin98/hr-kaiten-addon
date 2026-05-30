@@ -1,0 +1,90 @@
+<!--
+    Шаблон письма: Медосмотр перед стартом (Example Factory)
+    
+    Переменные:
+    - candidate_name: ФИО кандидата
+    - recruiter_name: ФИО рекрутера
+    - date: Дата, с которой можно ехать в медцентр
+    
+    Заголовок: "Маленькое медицинское приключение перед большим рабочим стартом!"
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body style="margin: 0; padding: 0;
+    background-color: #f5f7fa;">
+    <div class="email-wrapper" style="background-color: rgba(255, 255, 255, 0.95);">
+        <div class="header">
+            <h1 class="main-title">Маленькое медицинское<br>приключение перед большим<br>рабочим стартом!</h1>
+            <p class="subtitle">медосмотр</p>
+        </div>
+
+        <div class="content">
+            <p class="greeting">{candidate_first_name}, добрый день!</p>
+
+            <p class="text-block">
+                Переходим к следующему шагу: нужно пройти медицинский осмотр и оформить медкнижку.
+            </p>
+
+            <p class="text-block">
+                Это обязательный этап. Компания полностью оплачивает расходы.
+                Пройти нужно до трудоустройства.
+            </p>
+
+            <p class="text-block">
+                Во вложении направление в клинику.
+            </p>
+
+            <div class="info-box">
+                <p class="info-item">
+                    Ваше направление в медицинский центр подготовлено. Проверьте, пожалуйста, данные, указанные в направлении.
+                    Если все верно, <strong>{date}</strong> можно ехать, проходить медкомиссию.
+                </p>
+                <p class="info-item">
+                    <strong>Адрес и телефон медцентра «Example Medical Center»:</strong><br>
+                    г. Примерск, ул. Медицинская, д. 10<br>
+                    Тел.: 8-495-000-00-00; 8-925-000-00-00; 8-926-000-00-00
+                </p>
+                <p class="info-item">
+                    <strong>Приемное время в медцентре «Example Medical Center»:</strong> пн-пт с 9:00 до 13:00.
+                </p>
+                <p class="info-item">
+                    При посещении медцентра при себе необходимо иметь:
+                    паспорт, фотографию 3x4 (или старую медкнижку, если есть), СНИЛС, ИНН,
+                    справку из поликлиники о сделанной прививке от кори либо анализ на антитела к кори
+                    (если нет, в медцентре у вас возьмут анализ).
+                </p>
+                <p class="info-item">
+                    Распечатывать бланк направления не нужно. Когда все пройдете, вам дадут справку,
+                    ее необходимо будет сфотографировать и отправить мне.
+                    Срок формирования допуска к работе: 1-2 рабочих дня.
+                </p>
+                <p class="info-item">
+                    Дату выхода на работу согласуем с вами после прохождения медкомиссии.
+                </p>
+            </div>
+
+            <p class="text-block">
+                Если возникнут вопросы или нужна будет помощь — просто напиши или позвони!
+            </p>
+
+            <div class="contact-block">
+                <p class="contact-name">С уважением,</p>
+                <p class="contact-name">{recruiter_name}</p>
+                <p class="contact-role">HR-специалист Example Company</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>

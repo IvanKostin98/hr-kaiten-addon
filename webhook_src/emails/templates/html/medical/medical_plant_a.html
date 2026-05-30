@@ -1,0 +1,79 @@
+<!--
+    Шаблон письма: Медосмотр перед стартом (Example Plant)
+    
+    Переменные:
+    - candidate_name: ФИО кандидата
+    - recruiter_name: ФИО рекрутера
+    - date: Дата, с которой можно ехать на медкомиссию
+    
+    Заголовок: "Маленькое медицинское приключение перед большим рабочим стартом!"
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body style="margin: 0; padding: 0;
+    background-color: #f5f7fa;">
+    <div class="email-wrapper" style="background-color: rgba(255, 255, 255, 0.95);">
+        <div class="header">
+            <h1 class="main-title">Маленькое медицинское<br>приключение перед большим<br>рабочим стартом!</h1>
+            <p class="subtitle">медосмотр</p>
+        </div>
+
+        <div class="content">
+            <p class="greeting">{candidate_first_name}, добрый день!</p>
+
+            <p class="text-block">
+                Переходим к следующему шагу: нужно пройти медицинский осмотр и оформить медкнижку.
+            </p>
+
+            <p class="text-block">
+                Это обязательный этап. Компания полностью оплачивает расходы.
+                Пройти нужно до трудоустройства.
+            </p>
+
+            <p class="text-block">
+                Во вложении направление в клинику.
+            </p>
+
+            <div class="info-box">
+                <p class="info-item">
+                    Ваше направление в медицинский центр подготовлено. Проверьте, пожалуйста, данные, указанные в направлении.
+                    Если все верно, <strong>{date}</strong> можно ехать, проходить медкомиссию.
+                </p>
+                <p class="info-item">
+                    Памятка о прохождении медкомиссии во вложении.
+                    Перед посещением медицинских учреждений необходимо распечатать направления и взять их с собой.
+                </p>
+                <p class="info-item">
+                    Когда все пройдете, вам дадут талон, его необходимо будет сфотографировать и отправить мне.
+                    Срок формирования допуска к работе: 5 рабочих дней.
+                </p>
+                <p class="info-item">
+                    Дату выхода на работу согласуем с вами после прохождения медкомиссии.
+                </p>
+            </div>
+
+            <p class="text-block">
+                Если возникнут вопросы или нужна будет помощь — просто напишите или позвоните!
+            </p>
+
+            <div class="contact-block">
+                <p class="contact-name">С уважением,</p>
+                <p class="contact-name">{recruiter_name}</p>
+                <p class="contact-role">HR-специалист Example Company</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>

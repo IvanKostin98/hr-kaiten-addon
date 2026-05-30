@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Аддон для Kaiten</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        
+        .loading-container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #007bff;
+        }
+        
+        p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        
+        .error {
+            color: #dc3545;
+            background: #f8d7da;
+            padding: 12px;
+            border-radius: 4px;
+            border: 1px solid #f5c6cb;
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-container">
+        <div id="loadingState">
+            <div class="spinner"></div>
+            <h1>🏢 HR Аддон для Kaiten</h1>
+            <p>Инициализация системы...</p>
+            <p style="font-size: 12px; color: #888;">Подключение к Kaiten SDK...</p>
+        </div>
+        
+        <div id="errorState" style="display: none;">
+            <h1>❌ Ошибка загрузки</h1>
+            <div class="error">
+                <p><strong>Не удалось инициализировать аддон</strong></p>
+                <p id="errorMessage">Проверьте подключение к серверу</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключаем Kaiten SDK -->
+    <script src="https://files.kaiten.ru/web-sdk/v1.min.js"></script>
+    <link href="https://files.kaiten.ru/web-sdk/v1.min.css" rel="stylesheet" />
+    
+    <!-- Подключаем основной модуль аддона с cache busting -->
+    <script>
+        // Add timestamp to prevent caching during development
+        const timestamp = Date.now();
+        const script = document.createElement('script');
+        script.src = `./js/client.js?v=1.0.3&t=${timestamp}`;
+        document.head.appendChild(script);
+    </script></script>
+    
+    <!-- Подключаем основной модуль аддона -->
+    <script src="./js/client.js?v=1.0.2&t=<?= Date.now() ?>"></script>
+    
+    <script>
+        /**
+         * Инициализация главной страницы HR аддона
+         * Эта страница загружается при первом запуске аддона в Kaiten
+         */
+        
+        // Проверяем доступность Kaiten SDK
+        function checkKaitenSDK() {
+            return new Promise((resolve, reject) => {
+                let attempts = 0;
+                const maxAttempts = 50; // 5 секунд
+                
+                const checkInterval = setInterval(() => {
+                    attempts++;
+                    
+                    if (typeof Addon !== 'undefined') {
+                        clearInterval(checkInterval);
+                        resolve(true);
+                    } else if (attempts >= maxAttempts) {
+                        clearInterval(checkInterval);
+                        reject(new Error('Kaiten SDK не загрузился за отведенное время'));
+                    }
+                }, 100);
+            });
+        }
+        
+        // Инициализация аддона
+        async function initializeAddon() {
+            try {
+                console.log('🚀 Запуск HR аддона...');
+                
+                // Ждем загрузки Kaiten SDK
+                await checkKaitenSDK();
+                console.log('✅ Kaiten SDK загружен');
+                
+                // Проверяем что аддон корректно инициализирован в client.js
+                if (typeof HRAddonUtils !== 'undefined') {
+                    console.log('✅ HR аддон инициализирован');
+                    
+                    // Показываем сообщение об успешной инициализации
+                    document.getElementById('loadingState').innerHTML = `
+                        <h1>✅ HR Аддон готов</h1>
+                        <p>Система успешно инициализирована</p>
+                        <p style="font-size: 12px; color: #888;">
+                            Используйте кнопки в карточках для работы с системой
+                        </p>
+                    `;
+                    
+                    // Скрываем через 2 секунды
+                    setTimeout(() => {
+                        document.body.style.opacity = '0.5';
+                    }, 2000);
+                    
+                } else {
+                    throw new Error('HR аддон не инициализирован в client.js');
+                }
+                
+            } catch (error) {
+                console.error('❌ Ошибка инициализации аддона:', error);
+                showError(error.message);
+            }
+        }
+        
+        // Отображение ошибки
+        function showError(message) {
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('errorState').style.display = 'block';
+            document.getElementById('errorMessage').textContent = message;
+        }
+        
+        // Запускаем инициализацию при загрузке страницы
+        window.addEventListener('load', initializeAddon);
+        
+        // Обработка ошибок загрузки скриптов
+        window.addEventListener('error', (event) => {
+            if (event.target.tagName === 'SCRIPT') {
+                console.error('❌ Ошибка загрузки скрипта:', event.target.src);
+                showError(`Не удалось загрузить ${event.target.src}`);
+            }
+        });
+        
+    </script>
+</body>
+</html>

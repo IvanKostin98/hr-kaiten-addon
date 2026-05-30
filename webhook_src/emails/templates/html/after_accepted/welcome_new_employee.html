@@ -1,0 +1,110 @@
+<!--
+    Шаблон письма: Приветственное письмо новому сотруднику
+    
+    Используется для отправки приветственного письма после принятия оффера.
+    
+    Переменные:
+    - candidate_first_name: Имя нового сотрудника
+    - candidate_name: ФИО нового сотрудника (опционально)
+    - manager_name: ФИО непосредственного руководителя
+    - hrbp_name: ФИО HRBP (блок «Ты не один»)
+    - recruiter_name: ФИО в подписи (HR-специалист)
+    
+    Тема письма: определяется в коде
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <!-- Шапка -->
+        <div class="header">
+            <h1 class="main-title">Добро пожаловать</h1>
+            <p class="subtitle">в нашу компанию!</p>
+        </div>
+        
+        <!-- Героическая секция с иллюстрацией команды -->
+        <!-- <div class="hero-section">
+            <div class="hero-illustration">
+                <img src="cid:illustration-team" alt="Company team" />
+            </div>
+            <div class="hero-pattern" style="background-image: url('cid:hero-pattern');"></div>
+        </div> -->
+        
+        <!-- Основной контент -->
+        <div class="content">
+            <p class="greeting">Привет, {candidate_first_name}!</p>
+            
+            <p class="text-block">
+                Сегодня начинается твоя история в Example Company. Впереди - новые знакомства, интересные задачи и достижения. Мы очень рады, что этот путь ты начинаешь вместе с нами.
+            </p>
+
+            <div class="info-box">
+                <p class="info-box-title">Ты не один</p>
+                <p class="info-item">
+                    В первые дни бывает непросто сразу во всем разобраться. Поэтому рядом с тобой с самого начала твой руководитель <strong>{manager_name}</strong> и HR <strong>{hrbp_name}</strong>, которые будут готовы поддержать тебя и ответить на любой вопрос.
+                </p>
+            </div>
+
+            <div class="info-box">
+                <p class="info-box-title">Как выглядит твоя адаптация</p>
+                <p class="info-item">
+                    Твой руководитель уже подготовил индивидуальный план адаптации - он поможет сориентироваться в задачах и понять, что от тебя ожидается на каждом этапе.
+                </p>
+                <p class="info-item">
+                    Параллельно мы будем на связи:
+                </p>
+                <p class="info-item"><strong>Через 7 дней</strong> - встреча с HR для обсуждения первых впечатлений и ответов на твои вопросы.</p>
+                <p class="info-item"><strong>Через месяц</strong> - встреча с HR для сверки, как идет погружение и где нужна помощь.</p>
+                <p class="info-item"><strong>Через 2,5 месяца</strong> - финальная встреча с руководителем для подведения итогов испытательного срока.</p>
+            </div>
+
+            <div class="info-box">
+                <p class="info-box-title">Твоя рабочая среда</p>
+                <p class="info-item">
+                    <a href="https://portal.example.com/" target="_blank" rel="noopener noreferrer"><strong>Корпоративный портал</strong></a> - здесь живут новости компании, политики, регламенты и полезные документы. Хорошее место, чтобы начать знакомство с Example Corp.
+                </p>
+                <p class="info-item">
+                    <strong>Рабочий мессенджер</strong> - основной канал общения внутри команды. Твой руководитель добавит тебя в нужные чаты в первый день.
+                </p>
+                <p class="info-item">
+                    <strong>Кадровые документы</strong> - все в корпоративном приложении для кадровых документов, которое ты уже установил.
+                </p>
+            </div>
+
+            <div class="info-box">
+                <p class="info-box-title"><strong>К кому обратиться</strong></p>
+                <p class="info-item">
+                    Техника, доступы, оборудование - IT Service Desk<br>
+                    тел. 8-800-000-00-00, support@example.com
+                </p>
+                <p class="info-item">
+                    Документы, отпуска, справки - кадровый специалист <strong>{kdp_specialist}</strong>
+                </p>
+            </div>
+            
+            <p class="text-block">
+                <strong>Уверены, что впереди тебя ждут яркие результаты.</strong>
+            </p>
+            <p class="text-block"><strong>Добро пожаловать в Example Corp!</strong></p>
+            
+            <div class="contact-block">
+                <p class="contact-name">{recruiter_name}</p>
+                <p class="contact-role">HR-специалист Example Company</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+        
+        <!-- Простой футер -->
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>

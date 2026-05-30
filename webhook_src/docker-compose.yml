@@ -1,0 +1,139 @@
+version: '3.8'
+
+services:
+  # Основной webhook сервис (Kafka consumer)
+  kaiten-webhook:
+    build: .
+    container_name: kaiten-hr-webhook
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - DEBUG=false
+      - KAITEN_BASE_URL=${KAITEN_BASE_URL:-https://company.kaiten.ru/api/latest}
+      - KAITEN_API_KEY=${KAITEN_API_KEY}
+      - SOURCE_SPACE_ID=${SOURCE_SPACE_ID}
+    volumes:
+      - ./logs/kaiten_webhook:/app/logs
+    command: ["python", "main.py"]
+    networks:
+      - kaiten-network
+
+  # Card Monitor Service (мониторинг карточек)
+  card-monitor:
+    build: .
+    container_name: kaiten-hr-card-monitor
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=Europe/Moscow
+    volumes:
+      - ./logs/card_monitor:/app/logs
+    command: ["python", "-m", "services.card_monitor_service.entrypoint"]
+    networks:
+      - kaiten-network
+
+  # Card AutoMove Service (автоматическое перемещение карточек онбординга)
+  card-automove:
+    build: .
+    container_name: kaiten-hr-card-automove
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=Europe/Moscow
+    volumes:
+      - ./logs/card_automove:/app/logs
+    command: ["python", "-m", "services.card_automove_service.entrypoint"]
+    networks:
+      - kaiten-network
+
+  # Yandex Form Service (обработка данных из Yandex Forms)
+  yandex-form:
+    build: .
+    container_name: kaiten-hr-yandex-form
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=Europe/Moscow
+    volumes:
+      - ./logs/yandex_form:/app/logs
+    command: ["python", "-m", "services.yandex_form.entrypoint"]
+    networks:
+      - kaiten-network
+
+  # Employee Email Filler Service (автоматическое заполнение email новичка)
+  employee-email-filler:
+    build: .
+    container_name: kaiten-hr-email-filler
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=Europe/Moscow
+      - ADDON_PLUGIN_URL=http://kaiten-addon:1111
+      - ADDON_INTERNAL_SERVICE_TOKEN=${ADDON_INTERNAL_SERVICE_TOKEN}
+    volumes:
+      - ./logs/employee_email_filler:/app/logs
+    command: ["python", "-m", "services.api_for_addon_plugin.entrypoint"]
+    networks:
+      - kaiten-network
+    depends_on:
+      kaiten-addon:
+        condition: service_healthy
+
+  # Сервис загрузки логов в БД (инкрементально, каждые N мин)
+  log-to-bd:
+    build: .
+    container_name: kaiten-hr-log-to-bd
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=Europe/Moscow
+      - LOGS_BASE_PATH=/app/logs
+      - LOG_SUBDIR=log_to_bd
+    volumes:
+      - ./logs:/app/logs
+    command: ["python", "-m", "services.log_to_bd.entrypoint"]
+    networks:
+      - kaiten-network
+
+  # Addon Plugin (FastAPI приложение)
+  kaiten-addon:
+    build: .
+    image: kaiten-hr-addon:latest
+    container_name: kaiten-hr-addon
+    working_dir: /app/services/addon_plugin
+    env_file:
+      - .env
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-WARNING}
+      - DEBUG_MODE=${DEBUG_MODE:-false}
+      - DEBUG=${DEBUG:-false}
+      - ENVIRONMENT=${ENVIRONMENT:-production}
+      - PYTHONPATH=/app/services/addon_plugin
+      - ADDON_INTERNAL_SERVICE_TOKEN=${ADDON_INTERNAL_SERVICE_TOKEN}
+    volumes:
+      - ./logs/kaiten_addon:/app/logs
+    ports:
+      - "1111:1111"
+    restart: unless-stopped
+    command: ["python", "-m", "uvicorn", "app:app", "--host", "0.0.0.0", "--port", "1111"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:1111/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    networks:
+      - kaiten-network
+      - web-out
+
+networks:
+  kaiten-network:
+    driver: bridge
+  web-out:
+    external: true

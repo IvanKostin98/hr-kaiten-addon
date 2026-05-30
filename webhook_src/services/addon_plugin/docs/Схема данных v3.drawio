@@ -1,0 +1,207 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
+  <diagram name="Страница — 1" id="CjG6HmTKp1JLcWN3L1Bj">
+    <mxGraphModel dx="2381" dy="914" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="ZKb_lK0yH9pgkaDUnJtk-1" target="ZKb_lK0yH9pgkaDUnJtk-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-1" value="1) ЮЛ" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="80" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="ZKb_lK0yH9pgkaDUnJtk-2" target="ZKb_lK0yH9pgkaDUnJtk-4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-2" value="2) Дирекция" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="140" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="ZKb_lK0yH9pgkaDUnJtk-4" target="ZKb_lK0yH9pgkaDUnJtk-6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.501;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="ZKb_lK0yH9pgkaDUnJtk-4" target="ZKb_lK0yH9pgkaDUnJtk-17" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="220" />
+              <mxPoint x="430" y="670" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-4" value="3) Подразделение" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="200" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="ZKb_lK0yH9pgkaDUnJtk-6" target="ZKb_lK0yH9pgkaDUnJtk-11" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="300" />
+              <mxPoint x="110" y="300" />
+              <mxPoint x="110" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="ZKb_lK0yH9pgkaDUnJtk-6" target="ZKb_lK0yH9pgkaDUnJtk-47" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="50" y="2019.60009765625" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="90" y="280" />
+              <mxPoint x="90" y="1930" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4qJQDieJwcc4vv-6SR_4-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="ZKb_lK0yH9pgkaDUnJtk-6" target="ZKb_lK0yH9pgkaDUnJtk-35" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="290" />
+              <mxPoint x="360" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x_OZKwNwCr0ePcjM5S9r-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ZKb_lK0yH9pgkaDUnJtk-6" target="ZKb_lK0yH9pgkaDUnJtk-34">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="290" />
+              <mxPoint x="360" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x_OZKwNwCr0ePcjM5S9r-2" value="Коммерческая&lt;br&gt;дирекция" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="x_OZKwNwCr0ePcjM5S9r-1">
+          <mxGeometry x="0.11" y="-3" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-6" value="4) Должность" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="270" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="9rKdt5LtrtDQvTnOGJ6N-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="ZKb_lK0yH9pgkaDUnJtk-9" target="ZKb_lK0yH9pgkaDUnJtk-32" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="40" y="450" />
+              <mxPoint x="40" y="830" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9rKdt5LtrtDQvTnOGJ6N-2" value="Site A / Site B?&lt;br&gt;Currently &quot;Operations Department&quot;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="9rKdt5LtrtDQvTnOGJ6N-1" vertex="1" connectable="0">
+          <mxGeometry x="0.1475" y="-4" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-9" value="7) Локации" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="130" y="430" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-10" value="7)&amp;nbsp;График рабботы" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="290" y="430" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-11" value="8) Подчинение" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="490" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-13" value="Тип договора&lt;br&gt;(список)" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="130" y="537" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-14" value="Взамен кого" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="290" y="537" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-15" value="Дата начала договора" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="130" y="592" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-16" value="Дата окончания договора" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="290" y="592" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-17" value="Система мотивации" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="650" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-19" value="Валюта" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="700" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-20" value="Ставка" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="760" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-22" value="Оклад/тарифная ставка" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="130" y="920" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-23" value="Тип оклада/тарифной ставки&lt;br&gt;(список)" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="290" y="920" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-24" value="РК &lt;br&gt;(статика)" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="980" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-25" value="Доплата за категорию" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1040" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-26" value="Квартальная премия" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1100" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-27" value="Годовая премия" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1160" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="ZKb_lK0yH9pgkaDUnJtk-28" target="ZKb_lK0yH9pgkaDUnJtk-19" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="470" y="720" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="460" y="1250" />
+              <mxPoint x="460" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-30" value="Да - спросим еще раз,&lt;br&gt;и заполним условия ИС" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="ZKb_lK0yH9pgkaDUnJtk-29" vertex="1" connectable="0">
+          <mxGeometry x="0.0844" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-28" value="Условия на испытательный срок другие?" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1230" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-31" value="Компенсация транспорт&lt;br&gt;(вывод не всем!)" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1290" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="9rKdt5LtrtDQvTnOGJ6N-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="ZKb_lK0yH9pgkaDUnJtk-32" target="ZKb_lK0yH9pgkaDUnJtk-33" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-32" value="Вредность&lt;br&gt;(Пропускаем)" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="810" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-33" value="Ночные смены&lt;br&gt;(Пропускаем)" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="860" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-34" value="5) Зона ответственности" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="330" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-35" value="6) Маршрут" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="380" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-37" value="Компенсация мобильной связи&lt;br&gt;(список)" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1350" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-38" value="Лимит по топливной карте или допл." style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1410" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-39" value="Компенсация за использование корп. такси" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1470" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-40" value="Компенсация аренды квартиры" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1520" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-41" value="Дополнительные условия" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1570" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-42" value="Компенсация орг Техники" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1620" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-43" value="Дата приема" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1673.5" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-44" value="ФИО HR BP&lt;br&gt;(список)" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1730" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-45" value="ФИО руководителя&lt;br&gt;(chief)" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1790" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-46" value="ФИО специалиста по кадрам" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1850" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZKb_lK0yH9pgkaDUnJtk-47" value="Подчинение функциональное&lt;br&gt;(chief_position)" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1910" width="100" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

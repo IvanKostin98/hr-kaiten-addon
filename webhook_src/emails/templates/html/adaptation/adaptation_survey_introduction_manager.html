@@ -1,0 +1,82 @@
+<!--
+    Шаблон письма: Введение в систему опросов адаптации для руководителя
+    
+    Используется для информирования руководителя о системе опросов адаптации.
+    
+    Переменные:
+    - manager_name: Имя руководителя
+    - candidate_name: Имя нового сотрудника
+    - first_survey_date: Дата первого опроса (через неделю)
+    - recruiter_name: ФИО рекрутера
+    
+    Тема письма: "Адаптация [Имя кандидата]: система обратной связи"
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body style="margin: 0; padding: 0; 
+    background-color: #f5f7fa;">
+    <div class="email-wrapper" style="background-color: rgba(255, 255, 255, 0.95);">
+        <!-- Шапка -->
+        <div class="header">
+            <h1 class="main-title">Адаптация новичка</h1>
+            <p class="subtitle">система обратной связи</p>
+        </div>
+        
+        <!-- Основной контент -->
+        <div class="content">
+            <p class="greeting">{manager_name}, добрый день!</p>
+            
+            <p class="text-block">
+                Адаптация новичка — наша общая задача. 
+                Чтобы поддержать вас как руководителя и <strong>{candidate_name}</strong>, мы запускаем простой инструмент регулярной обратной связи.
+            </p>
+            
+            <div class="info-box">
+                <p class="info-box-title">📊 В течение испытательного срока мы трижды запросим ваше управленческое мнение через опросник:</p>
+                <ul>
+                    <li><strong>Неделя</strong> (чек: старт, вовлечённость) — Включение в команду и процессы</li>
+                    <li><strong>Месяц</strong> (чек: прогресс, сложности) — Освоение ключевых задач</li>
+                    <li><strong>2 месяца</strong> (чек: итоги) — Итоги адаптации и испытательного срока</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <p class="info-box-title">🎯 Зачем это нужно:</p>
+                <p class="text-block">
+                    Эта обратная связь поможет нам структурировано взглянуть на процесс, объективно оценить этапы и прогресс адаптации новичка, а также быстро реагировать на возникающие трудности.
+                </p>
+            </div>
+            
+            <p class="text-block">
+                Формы будут приходить автоматически, их заполнение займет не больше 2-х минут.
+            </p>
+            
+            <div class="info-box">
+                <p class="info-box-title">📅 Первый опрос придёт <strong>{first_survey_date}</strong>.</p>
+                <p class="info-item">
+                    Благодарим за ваше участие в адаптации нового сотрудника!
+                </p>
+            </div>
+            
+            <div class="contact-block">
+                <p class="contact-name">С уважением,</p>
+                <p class="contact-name">{recruiter_name}</p>
+                <p class="contact-role">HR-специалист Example Company</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+        
+        <!-- Простой футер -->
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!--
+    Шаблон письма: Подготовка к первому рабочему дню (Омск, офис)
+    
+    Используется для отправки кандидату в Омске (офис Example Business Center).
+    
+    Переменные:
+    - candidate_name: Имя кандидата
+    - recruiter_name: ФИО рекрутера
+    - manager_email: Email руководителя (для копии)
+    
+    Тема письма: "Подготовка к старту в Example Corp: твои первые шаги"
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body style="margin: 0; padding: 0; 
+    background-color: #f5f7fa;">
+    <div class="email-wrapper" style="background-color: rgba(255, 255, 255, 0.95);">
+        <!-- Шапка с изображением -->
+        <div class="header">
+            <!-- <div class="hero-section">
+                <div class="hero-illustration">
+                    <img src="cid:the_first_steps" alt="Первые шаги в Example Corp" />
+                </div>
+            </div> -->
+            <h1 class="main-title">Подготовка к старту</h1>
+            <p class="subtitle">твои первые шаги в Example Corp</p>
+        </div>
+        
+        <!-- Основной контент -->
+        <div class="content">
+            <p class="greeting">Привет, {candidate_first_name}!</p>
+            
+            <p class="text-block">
+                Мы рады, что ты с нами, и вместе с тобой готовимся к важному старту. Пока ты завершаешь свои текущие дела, мы уже заботливо готовим твое будущее рабочее место: настраиваем всё необходимое, проверяем технику и открываем доступы к нашим ресурсам.
+            </p>
+
+            <p class="text-block">
+                Нам важно сделать твой первый день <strong>комфортным и вдохновляющим</strong>, чтобы с самого начала чувствовалась поддержка команды. Для этого мы собрали полезные ответы на вопросы о начале пути в нашей компании:
+            </p>
+            
+            <div class="info-box">
+                <p class="dark-orange">❓ - Как будет проходить оформление документов?</p>
+                
+                <p class="info-item">
+                    - <strong>Электронное оформление в корпоративной системе КЭДО.</strong> В ближайшее время тебе на почту придет письмо-приглашение от корпоративной системы КЭДО. Необходимо зарегистрироваться и загрузить документы.
+                    Памятка как это сделать во вложении. 
+                </p>
+            </div>
+            
+            <div class="info-box">
+                <p class="dark-orange">❓ - Когда, где и как я получу технику?</p>
+                
+                <p class="info-item">
+                    - В первый день в офисе тебе выдаст ноутбук и все необходимые аксессуары IT-специалист, он также поможет с первоначальной настройкой всех необходимых систем.
+                </p>
+            </div>
+            
+            <div class="info-box">
+                <p class="dark-orange">❓ - Как я попаду в офис,кто меня встретит?</p>
+                
+                <p class="info-item">
+                    - Твой HR встретит тебя на 13 этаже офисного центра Example Business Center. Нужно получить постоянный пропуск на ресепшн. Обязательно возьми с собой паспорт. Подробную информацию о первом рабочем дне направим позже
+                </p>
+            </div>
+
+            <div class="info-box">
+                <p class="dark-orange">❓ - Где можно пообедать или перекусить в рабочее время?</p>
+                
+                <p class="info-item">
+                    - В офисе есть уютный coffee room с чаем, кофе и микроволновкой. Рядом разнообразные кафе в «Example Business Center».
+
+                </p>
+            </div>
+
+            <div class="info-box">
+                <p class="dark-orange">❓ - Какой дресс-код в офисе?</p>
+                
+                <p class="info-item">
+                    - Smart casual. Главное — чтобы было комфортно и опрятно. Выбирай одежду, в которой чувствуешь себя уверенно. Для большего комфорта можно взять с собой легкую сменную пару (кеды, балетки и даже тапочки). Так и ноги отдыхают, и в офисе уютнее.
+                </p>
+            </div>
+
+            <div class="info-box">
+                <p class="dark-orange">❓ - Как я могу подготовиться к знакомству с компанией?</p>
+                
+                <p class="info-item">
+                    - Изучи наш <a href="https://www.example.com/" target="_blank">сайт</a>. это лучший способ познакомиться с компанией до старта.
+                </p>
+            </div>
+
+            <div class="info-box">
+                <p class="dark-orange">❓ - Нужно ли как-то подготовиться к знакомству с командой?
+                </p>
+                
+                <p class="info-item">
+                    - Пришли <strong>свою фотографию</strong> на нейтральном фоне для корпоративных систем, а также <strong>подготовь короткий рассказ</strong> о себе для команды (профессиональный опыт, увлечения, забавный факт).                    
+                </p>
+            </div>
+            
+            <p class="text-block">
+                Если возникнут вопросы в процессе подготовки- мы всегда на связи.
+                Ждем с нетерпением начала совместной работы!
+            </p>
+            
+            <div class="contact-block">
+                <p class="contact-name"><br>С уважением,</p>
+                <p class="contact-name">{recruiter_name}</p>
+                <p class="contact-role">HR-специалист Example Company</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+        
+        <!-- Простой футер -->
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>

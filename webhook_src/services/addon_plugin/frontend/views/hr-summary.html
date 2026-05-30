@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Анкета - Сводка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 12px;
+            color: #333;
+            padding: 8px;
+            background: #ffffff;
+        }
+        
+        .summary-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .summary-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .summary-title {
+            font-weight: 600;
+            color: #495057;
+            font-size: 13px;
+        }
+        
+        .summary-badge {
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+        
+        .badge-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .badge-partial {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .badge-empty {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .summary-content {
+            flex: 1;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 3px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-label {
+            color: #6c757d;
+            font-size: 11px;
+        }
+        
+        .item-value {
+            font-weight: 500;
+            font-size: 11px;
+            max-width: 120px;
+            text-align: right;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+            padding: 20px 0;
+        }
+        
+        .error {
+            color: #dc3545;
+            font-size: 11px;
+            text-align: center;
+            padding: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="summary-container">
+        <div class="summary-header">
+            <span class="summary-title">👤 HR Анкета</span>
+            <span id="statusBadge" class="summary-badge">Загрузка...</span>
+        </div>
+        
+        <div class="summary-content">
+            <div id="summaryData" class="loading">
+                Загрузка данных анкеты...
+            </div>
+        </div>
+    </div>
+
+    <!-- Kaiten SDK -->
+    <script src="https://files.kaiten.ru/web-sdk/v1.min.js"></script>
+    <link href="https://files.kaiten.ru/web-sdk/v1.min.css" rel="stylesheet" />
+    
+    <!-- HR Addon Utils -->
+    <script src="./js/hr-utils.js"></script>
+    
+    <script>
+        /**
+         * HR Анкета - Сводка по заполненным данным
+         * Отображается в секции карточки card_body_section
+         */
+        
+        if (typeof Addon !== 'undefined') {
+            const iframe = Addon.iframe();
+            
+            iframe.render(async () => {
+                console.log('📊 Загрузка сводки HR анкеты...');
+                
+                try {
+                    // Получаем ID карточки из контекста
+                    const cardData = await iframe.getCardData();
+                    const cardId = cardData.id;
+                    
+                    console.log(`📋 Карточка ID: ${cardId}`);
+                    
+                    // Проверяем наличие токена пользователя
+                    const tokenStatus = await HRAddonUtils.checkTokenStatus(iframe);
+                    
+                    if (!tokenStatus.hasToken) {
+                        showNoToken();
+                        return;
+                    }
+                    
+                    // Загружаем данные анкеты для этой карточки
+                    await loadQuestionnaireSummary(cardId);
+                    
+                } catch (error) {
+                    console.error('❌ Ошибка загрузки сводки:', error);
+                    showError('Ошибка загрузки: ' + error.message);
+                }
+            });
+        } else {
+            console.log('⚠️ Kaiten SDK недоступен');
+            showError('Kaiten SDK недоступен');
+        }
+
+        /**
+         * Загрузка сводки анкеты
+         */
+        async function loadQuestionnaireSummary(cardId) {
+            try {
+                // TODO: Реальный запрос к API для получения данных анкеты
+                // const response = await fetch(`${HRAddonUtils.getApiUrl()}/questionnaire/summary/${cardId}`);
+                
+                // Пока что показываем заглушку
+                const mockData = generateMockSummary();
+                
+                displaySummary(mockData);
+                
+            } catch (error) {
+                console.error('❌ Ошибка загрузки данных:', error);
+                showError('Не удалось загрузить данные анкеты');
+            }
+        }
+
+        /**
+         * Генерация заглушки данных
+         */
+        function generateMockSummary() {
+            const hasData = Math.random() > 0.5;
+            
+            if (!hasData) {
+                return {
+                    status: 'empty',
+                    data: {}
+                };
+            }
+            
+            const completeness = Math.random();
+            let status = 'partial';
+            let answers = {};
+            
+            if (completeness > 0.7) {
+                status = 'completed';
+                answers = {
+                    'ФИО': 'Иванов Иван Иванович',
+                    'Пол': 'Мужской',
+                    'Возраст': '28 лет',
+                    'Опыт работы': '5 лет',
+                    'Образование': 'Высшее'
+                };
+            } else if (completeness > 0.3) {
+                answers = {
+                    'ФИО': 'Иванов Иван Иванович',
+                    'Пол': 'Мужской',
+                    'Возраст': '28 лет'
+                };
+            }
+            
+            return {
+                status: status,
+                data: answers,
+                lastUpdated: new Date().toISOString()
+            };
+        }
+
+        /**
+         * Отображение сводки
+         */
+        function displaySummary(summaryData) {
+            const statusBadge = document.getElementById('statusBadge');
+            const summaryContent = document.getElementById('summaryData');
+            
+            // Обновляем статус
+            switch (summaryData.status) {
+                case 'completed':
+                    statusBadge.textContent = '✅ Заполнено';
+                    statusBadge.className = 'summary-badge badge-completed';
+                    break;
+                case 'partial':
+                    statusBadge.textContent = '⏳ Частично';
+                    statusBadge.className = 'summary-badge badge-partial';
+                    break;
+                case 'empty':
+                default:
+                    statusBadge.textContent = '❌ Не заполнено';
+                    statusBadge.className = 'summary-badge badge-empty';
+                    break;
+            }
+            
+            // Обновляем содержимое
+            if (Object.keys(summaryData.data).length === 0) {
+                summaryContent.innerHTML = `
+                    <div style="text-align: center; color: #6c757d; padding: 15px 0; font-size: 11px;">
+                        Анкета не заполнена
+                    </div>
+                `;
+            } else {
+                let itemsHtml = '';
+                for (const [label, value] of Object.entries(summaryData.data)) {
+                    itemsHtml += `
+                        <div class="summary-item">
+                            <span class="item-label">${label}:</span>
+                            <span class="item-value" title="${value}">${value}</span>
+                        </div>
+                    `;
+                }
+                
+                summaryContent.innerHTML = itemsHtml;
+            }
+        }
+
+        /**
+         * Отображение сообщения об отсутствии токена
+         */
+        function showNoToken() {
+            document.getElementById('statusBadge').textContent = '🔐 Нет токена';
+            document.getElementById('statusBadge').className = 'summary-badge badge-empty';
+            
+            document.getElementById('summaryData').innerHTML = `
+                <div style="text-align: center; color: #6c757d; padding: 15px 0; font-size: 11px;">
+                    Требуется авторизация
+                </div>
+            `;
+        }
+
+        /**
+         * Отображение ошибки
+         */
+        function showError(message) {
+            document.getElementById('statusBadge').textContent = '❌ Ошибка';
+            document.getElementById('statusBadge').className = 'summary-badge badge-empty';
+            
+            document.getElementById('summaryData').innerHTML = `
+                <div class="error">${message}</div>
+            `;
+        }
+
+    </script>
+</body>
+</html>

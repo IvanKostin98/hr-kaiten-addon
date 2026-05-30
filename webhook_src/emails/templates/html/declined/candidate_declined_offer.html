@@ -1,0 +1,72 @@
+<!--
+    Шаблон письма: Благодарность кандидату при отказе от оффера
+    
+    Используется когда кандидат не принимает оффер (колонка "Кандидат не принял оффер").
+    
+    Переменные:
+    - candidate_first_name: Имя кандидата (без фамилии/отчества)
+    - candidate_name: ФИО кандидата
+    - hr_name: ФИО HR-специалиста
+    
+    Тема письма: "До новых встреч в Example Corp!"
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body style="margin: 0; padding: 0; 
+    background-color: #f5f7fa;">
+    <div class="email-wrapper" style="background-color: rgba(255, 255, 255, 0.95);">
+        <!-- Шапка -->
+        <div class="header">
+            <h1 class="main-title">До новых встреч в Example Corp!</h1>
+        </div>        
+        <!-- Основной контент -->
+        <div class="content">
+            <p class="greeting">{candidate_first_name}, добрый день!</p>
+            
+            <p class="text-block">
+                Благодарим вас за время и интерес к нашей компании, а также за открытый диалог на всех этапах отбора.
+            </p>
+            
+            <p class="text-block">
+                Мы сожалеем, что на этот раз не смогли прийти к взаимному согласию. Ваша кандидатура произвела на нас сильное впечатление, и мы искренне надеемся, что ваша профессиональная дорога приведёт вас к лучшему варианту.
+            </p>
+            
+            <p class="text-block">
+                Для нас важна обратная связь - она помогает нам становиться лучше. Будем благодарны, если вы уделите пару минут короткому анонимному <a href="https://forms.example.com/survey/offer-declined" target="_blank">опросу</a>.
+            </p>
+            
+            <p class="text-block">
+                Мы не прощаемся надолго. Сохраним ваши контакты и будем рады вернуться к диалогу, если ваши приоритеты изменятся или у нас появится роль, идеально соответствующая вашему профилю.
+            </p>
+            
+            <p class="text-block">
+                <strong>Хотите помочь?</strong> Если среди ваших коллег или знакомых есть талантливые специалисты, которые ищут новые вызовы - смело рекомендуйте их, а мы порадуем вас сюрпризом.
+            </p>
+            
+            <p class="text-block">
+                Желаем удачи и профессионального развития!
+            </p>
+            
+            <div class="contact-block">
+                <p class="contact-name">С уважением,</p>
+                <p class="contact-name">{hr_name}</p>
+                <p class="contact-role">HR-специалист Example Company</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+        
+        <!-- Простой футер -->
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>
+

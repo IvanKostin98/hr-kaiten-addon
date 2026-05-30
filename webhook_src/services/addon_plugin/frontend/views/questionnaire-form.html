@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анкета кандидата</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        
+        .form-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px 32px;
+            text-align: center;
+        }
+        
+        .form-header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .form-content {
+            padding: 32px;
+        }
+        
+        .question-group {
+            margin-bottom: 24px;
+            display: none;
+        }
+        
+        .question-group.active {
+            display: block;
+        }
+        
+        .question-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+            font-size: 14px;
+        }
+        
+        .question-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+            box-sizing: border-box;
+        }
+        
+        .question-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .question-input.required {
+            border-color: #f59e0b;
+        }
+        
+        .question-input.error {
+            border-color: #ef4444;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #f8fafc;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .btn-secondary:hover:not(:disabled) {
+            background: #f1f5f9;
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        
+        .step-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .step-modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 400px;
+            width: 90%;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #374151;
+        }
+        
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .step-item {
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .step-item.completed {
+            background: #f0f9ff;
+            color: #0369a1;
+        }
+        
+        .step-item.current {
+            background: #667eea;
+            color: white;
+        }
+        
+        .step-item.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .step-item:not(.disabled):hover {
+            background: #e5e7eb;
+        }
+        
+        .step-item.completed:hover {
+            background: #dbeafe;
+        }
+        
+        .step-number {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .step-item.completed .step-number {
+            background: #0369a1;
+            color: white;
+        }
+        
+        .step-item.current .step-number {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1001;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: #10b981;
+        }
+        
+        .notification.error {
+            background: #ef4444;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .form-content {
+                padding: 20px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>Анкета кандидата</h1>
+        </div>
+        
+        <div class="form-content">
+            <form id="questionnaireForm">
+                <!-- Вопросы будут загружены динамически -->
+            </form>
+            
+            <div class="controls">
+                <div class="step-indicator">
+                    <span>Шаг <span id="currentStepNumber">1</span> из <span id="totalSteps">1</span></span>
+                </div>
+                
+                <div style="display: flex; gap: 12px;">
+                    <button type="button" class="btn btn-secondary" id="prevBtn">
+                        ← Назад
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="stepBtn">
+                        Перейти к шагу
+                    </button>
+                    <button type="button" class="btn btn-primary" id="nextBtn">
+                        Вперед →
+                    </button>
+                    <button type="button" class="btn btn-primary" id="saveBtn" style="display: none;">
+                        Сохранить
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно выбора шага -->
+    <div class="step-modal" id="stepModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Перейти к шагу</h3>
+            </div>
+            <ul class="step-list" id="stepList">
+                <!-- Шаги будут загружены динамически -->
+            </ul>
+            <div style="text-align: center; margin-top: 20px;">
+                <button type="button" class="btn btn-secondary" onclick="closeStepModal()">
+                    Закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let questionnaire = null;
+        let currentStep = 1;
+        let totalSteps = 1;
+        let journalId = null;
+        let kaitenCardId = null;
+        let kaitenUserId = null;
+        let currentAnswers = {};
+        let completedSteps = [];
+        
+        // Получаем параметры из URL
+        function getUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                kaiten_card_id: params.get('kaiten_card_id'),
+                kaiten_user_id: params.get('kaiten_user_id'),
+                user_name: params.get('user_name'),
+                user_email: params.get('user_email'),
+                board_questionnaire_name: params.get('board_questionnaire_name')
+            };
+        }
+        
+        // Загрузка анкеты
+        async function loadQuestionnaire() {
+            try {
+                const params = getUrlParams();
+                if (!params.kaiten_card_id || !params.kaiten_user_id || !params.user_name || !params.board_questionnaire_name) {
+                    throw new Error('Отсутствуют обязательные параметры');
+                }
+                
+                const url = new URL('/api/forms/questionnaire/' + params.kaiten_card_id, window.location.origin);
+                url.searchParams.set('kaiten_user_id', params.kaiten_user_id);
+                url.searchParams.set('user_name', params.user_name);
+                url.searchParams.set('board_questionnaire_name', params.board_questionnaire_name);
+                if (params.user_email) {
+                    url.searchParams.set('user_email', params.user_email);
+                }
+                
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error('Ошибка загрузки анкеты');
+                }
+                
+                const data = await response.json();
+                
+                questionnaire = data.questionnaire;
+                journalId = data.journal_id;
+                currentStep = data.current_step;
+                currentAnswers = data.current_answers;
+                completedSteps = data.completed_steps;
+                kaitenCardId = data.kaiten_card_id;
+                kaitenUserId = params.kaiten_user_id;
+                
+                renderQuestionnaire();
+                showCurrentStep();
+                
+            } catch (error) {
+                console.error('Error loading questionnaire:', error);
+                showNotification('Ошибка загрузки анкеты: ' + error.message, 'error');
+            }
+        }
+        
+        // Отрисовка анкеты
+        function renderQuestionnaire() {
+            const form = document.getElementById('questionnaireForm');
+            const stepGroups = {};
+            
+            // Группируем вопросы по шагам
+            for (const step of questionnaire.steps) {
+                stepGroups[step.step] = step.questions;
+            }
+            
+            totalSteps = Object.keys(stepGroups).length;
+            document.getElementById('totalSteps').textContent = totalSteps;
+            
+            // Создаем HTML для каждого шага
+            for (const [stepNum, questions] of Object.entries(stepGroups)) {
+                const stepDiv = document.createElement('div');
+                stepDiv.className = 'question-group';
+                stepDiv.dataset.step = stepNum;
+                
+                for (const question of questions) {
+                    const questionDiv = document.createElement('div');
+                    questionDiv.style.marginBottom = '20px';
+                    
+                    const label = document.createElement('label');
+                    label.className = 'question-label';
+                    label.textContent = question.text;
+                    if (question.required) {
+                        label.textContent += ' *';
+                    }
+                    
+                    let input;
+                    if (question.type === 'boolean') {
+                        input = document.createElement('select');
+                        input.innerHTML = `
+                            <option value="">Выберите...</option>
+                            <option value="true">Да</option>
+                            <option value="false">Нет</option>
+                        `;
+                    } else if (question.type === 'date') {
+                        input = document.createElement('input');
+                        input.type = 'date';
+                    } else if (question.type === 'numeric') {
+                        input = document.createElement('input');
+                        input.type = 'number';
+                        input.step = '0.01';
+                    } else if (question.type === 'reference') {
+                        // Dropdown список с данными из reference data
+                        input = document.createElement('select');
+                        input.innerHTML = '<option value="">Загрузка...</option>';
+                        
+                        // Асинхронно загружаем reference data для этого вопроса
+                        loadReferenceDataForQuestion(question.questionNumber, input);
+                    } else {
+                        input = document.createElement('input');
+                        input.type = 'text';
+                    }
+                    
+                    input.className = 'question-input';
+                    input.id = `question_${question.questionNumber}`;
+                    input.dataset.questionId = question.questionNumber;
+                    input.required = question.required;
+                    
+                    // Заполняем сохраненные ответы
+                    if (currentAnswers[question.questionNumber]) {
+                        if (typeof currentAnswers[question.questionNumber] === 'object') {
+                            // Новый формат с GUID
+                            input.value = currentAnswers[question.questionNumber].guid || '';
+                        } else {
+                            // Старый формат - только значение
+                            input.value = currentAnswers[question.questionNumber];
+                        }
+                    }
+                    
+                    questionDiv.appendChild(label);
+                    questionDiv.appendChild(input);
+                    stepDiv.appendChild(questionDiv);
+                }
+                
+                form.appendChild(stepDiv);
+            }
+            
+            renderStepList();
+        }
+        
+        // Отрисовка списка шагов в модальном окне
+        function renderStepList() {
+            const stepList = document.getElementById('stepList');
+            stepList.innerHTML = '';
+            
+            for (let i = 1; i <= totalSteps; i++) {
+                const li = document.createElement('li');
+                li.className = 'step-item';
+                
+                if (completedSteps.includes(i)) {
+                    li.classList.add('completed');
+                } else if (i === currentStep) {
+                    li.classList.add('current');
+                } else if (i > currentStep && !completedSteps.includes(i)) {
+                    li.classList.add('disabled');
+                }
+                
+                li.innerHTML = `
+                    <div class="step-number">${i}</div>
+                    <div>Шаг ${i}</div>
+                `;
+                
+                if (!li.classList.contains('disabled')) {
+                    li.addEventListener('click', () => {
+                        goToStep(i);
+                        closeStepModal();
+                    });
+                }
+                
+                stepList.appendChild(li);
+            }
+        }
+        
+        // Показать текущий шаг
+        function showCurrentStep() {
+            // Скрываем все шаги
+            document.querySelectorAll('.question-group').forEach(group => {
+                group.classList.remove('active');
+            });
+            
+            // Показываем текущий шаг
+            const currentStepGroup = document.querySelector(`[data-step="${currentStep}"]`);
+            if (currentStepGroup) {
+                currentStepGroup.classList.add('active');
+            }
+            
+            // Обновляем индикатор
+            document.getElementById('currentStepNumber').textContent = currentStep;
+            
+            // Управляем кнопками
+            document.getElementById('prevBtn').disabled = currentStep === 1;
+            document.getElementById('nextBtn').style.display = currentStep === totalSteps ? 'none' : 'inline-flex';
+            document.getElementById('saveBtn').style.display = currentStep === totalSteps ? 'inline-flex' : 'none';
+        }
+        
+        // Переход к шагу
+        function goToStep(step) {
+            if (step < 1 || step > totalSteps) return;
+            
+            currentStep = step;
+            showCurrentStep();
+            renderStepList();
+        }
+        
+        // Сохранение ответов
+        async function saveAnswers() {
+            try {
+                const formData = new FormData();
+                const answers = {};
+                
+                // Собираем все ответы из формы
+                document.querySelectorAll('.question-input').forEach(input => {
+                    if (input.value) {
+                        answers[input.dataset.questionId] = input.value;
+                    }
+                });
+                
+                formData.append('answers', JSON.stringify(answers));
+                formData.append('current_step', currentStep);
+                formData.append('kaiten_user_id', kaitenUserId);
+                
+                const response = await fetch(`/api/forms/questionnaire/${journalId}/save`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Ошибка сохранения');
+                }
+                
+                const result = await response.json();
+                showNotification('Ответы сохранены успешно!', 'success');
+                
+                // Обновляем статус шага как завершенный
+                if (!completedSteps.includes(currentStep)) {
+                    completedSteps.push(currentStep);
+                    renderStepList();
+                }
+                
+            } catch (error) {
+                console.error('Error saving answers:', error);
+                showNotification('Ошибка сохранения: ' + error.message, 'error');
+            }
+        }
+        
+        // Показать уведомление
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.classList.add('show'), 100);
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => document.body.removeChild(notification), 300);
+            }, 3000);
+        }
+        
+        // Загрузка reference data для вопроса
+        async function loadReferenceDataForQuestion(questionNumber, selectElement) {
+            try {
+                const response = await fetch(`/api/reference/data/${questionNumber}`);
+                if (!response.ok) {
+                    throw new Error('Ошибка загрузки справочных данных');
+                }
+                
+                const data = await response.json();
+                
+                // Очищаем select и добавляем пустой вариант
+                selectElement.innerHTML = '<option value="">Выберите...</option>';
+                
+                // Добавляем варианты из reference data
+                data.forEach(item => {
+                    const option = document.createElement('option');
+                    option.value = item.guid;
+                    option.textContent = item.value;
+                    selectElement.appendChild(option);
+                });
+                
+                // Восстанавливаем выбранное значение если есть
+                if (currentAnswers[questionNumber] && typeof currentAnswers[questionNumber] === 'object') {
+                    selectElement.value = currentAnswers[questionNumber].guid || '';
+                }
+                
+            } catch (error) {
+                console.error('Error loading reference data:', error);
+                selectElement.innerHTML = '<option value="">Ошибка загрузки данных</option>';
+            }
+        }
+        
+        // Обновленная функция сохранения ответов с поддержкой GUID
+        async function saveAnswersWithGuid() {
+            try {
+                const formData = new FormData();
+                const answers = {};
+                
+                // Собираем все ответы из формы
+                document.querySelectorAll('.question-input').forEach(input => {
+                    if (input.value) {
+                        const questionId = input.dataset.questionId;
+                        
+                        if (input.tagName === 'SELECT' && input.querySelector('option[value="' + input.value + '"]')) {
+                            // Для dropdown с GUID - сохраняем как объект
+                            const selectedOption = input.querySelector('option[value="' + input.value + '"]');
+                            answers[questionId] = {
+                                value: selectedOption.textContent,
+                                guid: input.value
+                            };
+                        } else {
+                            // Для обычных полей - только значение
+                            answers[questionId] = {
+                                value: input.value,
+                                guid: null
+                            };
+                        }
+                    }
+                });
+                
+                formData.append('answers', JSON.stringify(answers));
+                formData.append('current_step', currentStep);
+                formData.append('kaiten_user_id', kaitenUserId);
+                
+                const response = await fetch(`/api/forms/questionnaire/${journalId}/save`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Ошибка сохранения');
+                }
+                
+                const result = await response.json();
+                showNotification('Ответы сохранены успешно!', 'success');
+                
+                // Обновляем статус шага как завершенный
+                if (!completedSteps.includes(currentStep)) {
+                    completedSteps.push(currentStep);
+                    renderStepList();
+                }
+                
+            } catch (error) {
+                console.error('Error saving answers:', error);
+                showNotification('Ошибка сохранения: ' + error.message, 'error');
+            }
+        }
+        
+        // Открыть модальное окно шагов
+        function openStepModal() {
+            document.getElementById('stepModal').classList.add('active');
+        }
+        
+        // Закрыть модальное окно шагов
+        function closeStepModal() {
+            document.getElementById('stepModal').classList.remove('active');
+        }
+        
+        // Обработчики событий
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentStep > 1) {
+                goToStep(currentStep - 1);
+            }
+        });
+        
+        document.getElementById('nextBtn').addEventListener('click', async () => {
+            await saveAnswersWithGuid();
+            if (currentStep < totalSteps) {
+                goToStep(currentStep + 1);
+            }
+        });
+        
+        document.getElementById('saveBtn').addEventListener('click', saveAnswersWithGuid);
+        document.getElementById('stepBtn').addEventListener('click', openStepModal);
+        
+        // Закрытие модального окна по клику вне его
+        document.getElementById('stepModal').addEventListener('click', (e) => {
+            if (e.target.id === 'stepModal') {
+                closeStepModal();
+            }
+        });
+        
+        // Загружаем анкету при загрузке страницы
+        window.addEventListener('load', loadQuestionnaire);
+    </script>
+</body>
+</html>

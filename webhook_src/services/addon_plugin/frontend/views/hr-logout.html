@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выход из HR системы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+        }
+        
+        .container {
+            padding: 16px;
+            text-align: center;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            margin: 0 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #fff;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 6px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .text-success {
+            color: #28a745;
+        }
+        
+        .text-danger {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="logoutContent">
+            <!-- Контент будет загружен динамически -->
+        </div>
+    </div>
+
+    <!-- Kaiten SDK -->
+    <script src="https://files.kaiten.ru/web-sdk/v1.min.js"></script>
+    <link href="https://files.kaiten.ru/web-sdk/v1.min.css" rel="stylesheet" />
+    
+    <!-- HR Addon Utils (без инициализации аддона) -->
+    <script src="./js/hr-utils.js"></script>
+    <script>
+        /**
+         * Модуль выхода из HR системы
+         * Обработка очистки токенов и завершения сессии
+         */
+        
+        const iframe = Addon.iframe();
+        
+        iframe.render(async () => {
+            console.log('🚪 Инициализация выхода из HR системы...');
+            
+            try {
+                // Получаем информацию о текущем токене
+                const tokenStatus = await HRAddonUtils.checkTokenStatus(iframe);
+                
+                if (!tokenStatus.hasToken) {
+                    // Токена нет - показываем сообщение
+                    showNoTokenMessage();
+                } else {
+                    // Токен есть - показываем подтверждение выхода
+                    showLogoutConfirmation(tokenStatus.tokenData);
+                }
+                
+            } catch (error) {
+                console.error('❌ Ошибка инициализации выхода:', error);
+                showErrorMessage('Ошибка загрузки: ' + error.message);
+            }
+        });
+
+        /**
+         * Отображение подтверждения выхода
+         */
+        function showLogoutConfirmation(tokenData) {
+            const content = document.getElementById('logoutContent');
+            
+            content.innerHTML = `
+                <h3 style="margin: 0 0 16px 0; font-size: 18px; color: #333;">
+                    🚪 Выход из HR системы
+                </h3>
+                
+                <p style="margin: 0 0 8px 0; font-size: 14px; color: #666;">
+                    Вы уверены, что хотите выйти?
+                </p>
+                
+                <p style="margin: 0 0 20px 0; font-size: 13px; color: #888;">
+                    Ваш API токен будет удален из локального хранилища.<br>
+                    Для повторного использования потребуется ввести токен заново.
+                </p>
+                
+                <div style="border: 1px solid #ddd; padding: 12px; border-radius: 4px; background: #f9f9f9; margin-bottom: 20px;">
+                    <div style="font-size: 12px; color: #666;">
+                        🏢 Домен: ${tokenData.domain}<br>
+                        👤 Пользователь: ${tokenData.user_id}<br>
+                        📅 Создан: ${new Date(tokenData.created_at).toLocaleString()}
+                    </div>
+                </div>
+                
+                <div>
+                    <button id="confirmLogout" class="btn btn-danger">
+                        🚪 Да, выйти
+                    </button>
+                    <button id="cancelLogout" class="btn btn-secondary">
+                        ❌ Отмена
+                    </button>
+                </div>
+            `;
+            
+            // Обработчики событий
+            setupLogoutHandlers(tokenData);
+        }
+
+        /**
+         * Настройка обработчиков кнопок выхода
+         */
+        function setupLogoutHandlers(tokenData) {
+            // Обработчик кнопки "Отмена"
+            document.getElementById('cancelLogout').addEventListener('click', () => {
+                console.log('❌ Выход отменен пользователем');
+                iframe.closePopup();
+            });
+            
+            // Обработчик кнопки "Подтвердить выход"
+            document.getElementById('confirmLogout').addEventListener('click', async () => {
+                const confirmButton = document.getElementById('confirmLogout');
+                const cancelButton = document.getElementById('cancelLogout');
+                
+                try {
+                    // Показываем процесс
+                    confirmButton.innerHTML = '<span class="loading"></span>Выходим...';
+                    confirmButton.disabled = true;
+                    cancelButton.disabled = true;
+                    
+                    // Уведомляем сервер об отзыве токена
+                    try {
+                        const revokeResponse = await fetch(HRAddonUtils.getApiUrl() + '/auth/token/revoke', {
+                            method: 'DELETE',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                user_id: tokenData.user_id
+                            })
+                        });
+                        
+                        if (revokeResponse.ok) {
+                            console.log('✅ Сервер уведомлен об отзыве токена');
+                        } else {
+                            console.log('⚠️ Не удалось уведомить сервер, но продолжаем выход');
+                        }
+                    } catch (serverError) {
+                        console.log('⚠️ Ошибка связи с сервером, но продолжаем локальный выход');
+                    }
+                    
+                    // Удаляем токен из LocalStorage
+                    const localCleared = await HRAddonUtils.removeTokenFromStorage(iframe);
+                    
+                    if (localCleared) {
+                        // Показываем успех
+                        document.getElementById('logoutContent').innerHTML = `
+                            <div style="padding: 20px 0;">
+                                <h3 class="text-success" style="margin: 0 0 12px 0; font-size: 16px;">
+                                    ✅ Выход выполнен успешно
+                                </h3>
+                                <p style="margin: 0 0 16px 0; font-size: 13px; color: #666;">
+                                    Токен удален из локального хранилища.<br>
+                                    Интерфейс обновится автоматически.
+                                </p>
+                                <div style="font-size: 12px; color: #888;">
+                                    Закрытие окна через 3 секунды...
+                                </div>
+                            </div>
+                        `;
+                        
+                        // Закрываем окно и обновляем интерфейс
+                        setTimeout(() => {
+                            iframe.closePopup();
+                            
+                            // Попытка обновить родительский интерфейс
+                            if (window.parent && window.parent.location) {
+                                try {
+                                    window.parent.location.reload();
+                                } catch (e) {
+                                    console.log('Не удалось обновить родительское окно');
+                                }
+                            }
+                        }, 3000);
+                        
+                    } else {
+                        throw new Error('Не удалось очистить локальное хранилище');
+                    }
+                    
+                } catch (error) {
+                    console.error('❌ Ошибка выхода:', error);
+                    
+                    // Показываем ошибку
+                    document.getElementById('logoutContent').innerHTML = `
+                        <div style="padding: 20px 0;">
+                            <h3 class="text-danger" style="margin: 0 0 12px 0; font-size: 16px;">
+                                ❌ Ошибка выхода
+                            </h3>
+                            <p style="margin: 0 0 16px 0; font-size: 13px;">
+                                ${error.message}
+                            </p>
+                            <button onclick="location.reload()" class="btn btn-secondary">
+                                🔄 Попробовать снова
+                            </button>
+                            <button onclick="iframe.closePopup()" class="btn btn-secondary">
+                                ✖️ Закрыть
+                            </button>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        /**
+         * Отображение сообщения об отсутствии токена
+         */
+        function showNoTokenMessage() {
+            const content = document.getElementById('logoutContent');
+            
+            content.innerHTML = `
+                <div style="padding: 20px 0;">
+                    <h3 style="margin: 0 0 16px 0; font-size: 18px; color: #666;">
+                        🔍 Токен не найден
+                    </h3>
+                    <p style="margin: 0 0 20px 0; font-size: 14px; color: #666;">
+                        Вы еще не авторизованы в HR системе или токен уже был удален.
+                    </p>
+                    <button onclick="iframe.closePopup()" class="btn btn-secondary">
+                        ✖️ Закрыть
+                    </button>
+                </div>
+            `;
+        }
+
+        /**
+         * Отображение сообщения об ошибке
+         */
+        function showErrorMessage(message) {
+            const content = document.getElementById('logoutContent');
+            
+            content.innerHTML = `
+                <div style="padding: 20px 0;">
+                    <h3 class="text-danger" style="margin: 0 0 12px 0; font-size: 16px;">
+                        ❌ Ошибка
+                    </h3>
+                    <p style="margin: 0 0 16px 0; font-size: 13px;">
+                        ${message}
+                    </p>
+                    <button onclick="iframe.closePopup()" class="btn btn-secondary">
+                        Закрыть
+                    </button>
+                </div>
+            `;
+        }
+
+    </script>
+</body>
+</html>

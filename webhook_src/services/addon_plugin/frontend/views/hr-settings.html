@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <script src="https://files.kaiten.ru/web-sdk/v1.min.js"></script>
+    <link href="https://files.kaiten.ru/web-sdk/v1.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:700,300,600,800,400&subset=cyrillic,cyrillic-ext,latin" />
+    
+    <!-- HR Addon Utils for token management -->
+    <script src="/js/hr-utils.js?v=2.4.1" onload="console.log('✅ hr-utils.js loaded')" onerror="console.error('❌ hr-utils.js failed to load')"></script>
+    <style>
+        .settings-section {
+            margin-bottom: 16px;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            background: #fafafa;
+        }
+
+        .settings-section h3 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .questionnaire-item {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .questionnaire-info {
+            flex-grow: 1;
+        }
+
+        .questionnaire-name {
+            font-weight: 500;
+            color: #333;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .questionnaire-meta {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .questionnaire-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .questionnaire-actions .addon-btn {
+            padding: 4px 8px;
+            font-size: 11px;
+            min-width: auto;
+        }
+
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 4px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: #007bff;
+        }
+
+        .upload-area p {
+            margin: 0 0 8px 0;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .alert {
+            padding: 6px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            display: none;
+            font-size: 12px;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+
+        .alert-danger {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+
+        .addon-input-label {
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .addon-input, .addon-btn, .addon-btn-primary {
+            font-size: 12px;
+        }
+
+        .addon-btn-primary {
+            padding: 8px 16px;
+        }
+
+        #settingsContent {
+            max-width: 100%;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .spinner {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #007bff;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .local-alert {
+            padding: 6px 10px;
+            border-radius: 4px;
+            margin-top: 8px;
+            font-size: 12px;
+            border: 1px solid;
+        }
+
+        .local-alert.success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+
+        .local-alert.danger {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+
+        .local-alert.info {
+            background-color: #d1ecf1;
+            border-color: #bee5eb;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <div id="settingsContent">
+
+        <!-- Board Selector Section (NEW) -->
+        <div class="settings-section" id="board-selector-section" style="display: none;">
+            <h3>🏢 Управление досками</h3>
+            <div id="space-info" style="margin-bottom: 12px; padding: 8px; background: #e3f2fd; border-radius: 4px; font-size: 12px;"></div>
+            
+            <div style="margin-bottom: 12px;">
+                <label for="selected-board" class="addon-input-label">Выберите доску для настройки:</label>
+                <select id="selected-board" class="addon-input" style="width: 100%;">
+                    <option value="">Загрузка досок...</option>
+                </select>
+            </div>
+            
+            <div style="margin-bottom: 12px;">
+                <label class="addon-checkbox-wrapper">
+                    <input type="checkbox" id="apply-to-all-boards" class="addon-checkbox">
+                    <span class="addon-checkbox-checkmark"></span>
+                    <span class="addon-checkbox-label">Назначить шаблон для ВСЕХ досок пространства</span>
+                </label>
+                <div style="font-size: 11px; color: #666; margin-top: 4px;">
+                    При включении этой опции анкета будет сохранена для всех досок в текущем пространстве
+                </div>
+            </div>
+            
+            <div id="board-selector-status" class="local-alert" style="display: none;"></div>
+        </div>
+
+        <!-- Current Questionnaire Selection -->
+        <div class="settings-section">
+            <h3>📋 Текущая анкета</h3>
+            <div style="margin-bottom: 6px;">
+                <label for="current-questionnaire" class="addon-input-label">Выберите анкету для использования:</label>
+                <select id="current-questionnaire" class="addon-input" style="width: 100%;">
+                    <option value="">Загрузка анкет...</option>
+                </select>
+            </div>
+            <div id="current-questionnaire-status" class="local-alert" style="display: none;"></div>
+        </div>
+
+        <!-- Upload New Questionnaire -->
+        <div class="settings-section">
+            <h3>📁 Загрузить новую анкету</h3>
+            
+            <div style="margin-bottom: 12px;">
+                <label for="questionnaire-name" class="addon-input-label">Название анкеты:</label>
+                <input type="text" id="questionnaire-name" class="addon-input" 
+                       placeholder="Введите название анкеты" style="width: 100%;">
+            </div>
+
+            <div class="upload-area" id="upload-area">
+                <div>
+                    <p>Перетащите JSON файл сюда или кликните для выбора</p>
+                    <input type="file" id="file-input" class="file-input" accept=".json">
+                    <button type="button" class="addon-btn" id="file-select-btn">
+                        Выбрать файл
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Статус загрузки файла -->
+            <div id="upload-status" class="local-alert" style="display: none;"></div>
+            <div id="upload-progress" style="display: none; margin-top: 10px;">
+                <div style="display: flex; align-items: center; gap: 8px; color: #0c5460; font-size: 12px;">
+                    <div class="spinner"></div>
+                    <span>Загрузка и обработка файла...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Questionnaires List -->
+        <div class="settings-section">
+            <h3>📊 Управление анкетами</h3>
+            <div id="questionnaires-list-status" class="local-alert" style="display: none;"></div>
+            <div id="questionnaires-list">
+                <!-- Questionnaires will be loaded here -->
+            </div>
+        </div>
+
+        <button id="submit" class="addon-btn-primary" style="width: 100%; margin-top: 12px;">
+            Сохранить настройки
+        </button>
+    </div>
+
+    <script>
+        // Prevent multiple SDK initialization
+        let iframe;
+        try {
+            if (window.kaitenIframeInstance) {
+                iframe = window.kaitenIframeInstance;
+            } else {
+                iframe = Addon.iframe();
+                window.kaitenIframeInstance = iframe;
+            }
+        } catch (error) {
+            console.warn('SDK initialization warning:', error);
+            // If already initialized, try to get existing instance
+            if (window.kaitenIframeInstance) {
+                iframe = window.kaitenIframeInstance;
+            } else {
+                // Last resort fallback
+                iframe = {
+                    render: () => {},
+                    getContext: () => ({ board_id: 1, space_id: 100001 }),
+                    setSettings: () => {},
+                    closePopup: () => {},
+                    showSnackbar: () => {}
+                };
+            }
+        }
+        
+        // Динамическое определение API URL
+        function getApiUrl() {
+            const protocol = window.location.protocol;
+            const hostname = window.location.hostname;
+            const port = window.location.port;
+            
+            if (hostname === 'localhost' || hostname === '127.0.0.1') {
+                return `${protocol}//${hostname}:1111`;
+            } else {
+                return `${protocol}//${hostname}`;
+            }
+        }
+        const apiUrl = getApiUrl();
+        let questionnaires = [];
+        const version = '2.1.0';
+        
+        // Cache-busting helper function
+        function addCacheBuster(url) {
+            const timestamp = Date.now();
+            const randomParam = Math.random().toString(36).substring(7);
+            const separator = url.includes('?') ? '&' : '?';
+            return `${url}${separator}v=${version}&t=${timestamp}&r=${randomParam}`;
+        }
+
+        const currentQuestionnaireEl = document.getElementById('current-questionnaire');
+        const questionnaireNameEl = document.getElementById('questionnaire-name');
+        const fileInputEl = document.getElementById('file-input');
+        const uploadAreaEl = document.getElementById('upload-area');
+        const questionnairesListEl = document.getElementById('questionnaires-list');
+        const submitButton = document.getElementById('submit');
+
+        iframe.render(async () => {
+            // Prevent multiple render calls
+            if (window.renderInProgress) {
+                console.log('🔄 Render уже в процессе, пропускаем...');
+                return;
+            }
+            
+            if (window.renderCompleted) {
+                console.log('🔄 Render уже завершен, пропускаем...');
+                return;
+            }
+            
+            window.renderInProgress = true;
+            console.log('🔍 === ИНИЦИАЛИЗАЦИЯ НАСТРОЕК ===');
+            
+            // Получаем контекст для определения board_id и space_id
+            let currentBoardId = null;
+            let currentSpaceId = null;
+            let context = null; // Глобальная переменная для context
+            
+            try {
+                context = iframe.getContext();
+                console.log('🎯 SDK Context:', window.iframe);
+                
+                if (context) {
+                    currentBoardId = context.board_id;
+                    currentSpaceId = context.space_id;
+                    
+                    console.log('📋 Current board_id:', currentBoardId);
+                    console.log('� Current space_id:', currentSpaceId);
+                }
+            } catch (contextError) {
+                console.error('❌ Ошибка getContext():', contextError);
+            }
+            
+            // Сохраняем context в глобальные переменные
+            window.currentBoardId = currentBoardId;
+            window.currentSpaceId = currentSpaceId;
+            window.sdkContext = context; // Сохраняем context глобально
+            window.iframe = iframe; // Сохраняем iframe для API запросов
+            
+            iframe.fitSize('#settingsContent');
+            
+            // Инициализируем интерфейс
+            await loadQuestionnaires(); // Сначала загружаем анкеты
+            await loadBoardSelector(); // Затем загружаем доски (селектор может установить значения в questionnaire dropdown)
+            initializeEventHandlers();
+        });
+
+        function initializeEventHandlers() {
+            // File upload handlers
+            uploadAreaEl.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadAreaEl.style.borderColor = '#007bff';
+            });
+
+            uploadAreaEl.addEventListener('dragleave', () => {
+                uploadAreaEl.style.borderColor = '#ccc';
+            });
+
+            uploadAreaEl.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadAreaEl.style.borderColor = '#ccc';
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    const file = files[0];
+                    // Автозаполнение имени анкеты именем файла (без расширения)
+                    if (!questionnaireNameEl.value.trim()) {
+                        const fileName = file.name.replace(/\.[^/.]+$/, ""); // убираем расширение
+                        questionnaireNameEl.value = fileName;
+                    }
+                    handleFileUpload(file);
+                }
+            });
+
+            fileInputEl.addEventListener('change', (e) => {
+                console.log('File input changed:', e.target.files);
+                if (e.target.files.length > 0) {
+                    const file = e.target.files[0];
+                    // Автозаполнение имени анкеты именем файла (без расширения)
+                    if (!questionnaireNameEl.value.trim()) {
+                        const fileName = file.name.replace(/\.[^/.]+$/, ""); // убираем расширение
+                        questionnaireNameEl.value = fileName;
+                    }
+                    handleFileUpload(file);
+                }
+            });
+
+            uploadAreaEl.addEventListener('click', (e) => {
+                // Предотвращаем открытие диалога если кликнули на кнопку
+                if (e.target.id !== 'file-select-btn') {
+                    fileInputEl.click();
+                }
+            });
+
+            // Отдельный обработчик для кнопки
+            document.getElementById('file-select-btn').addEventListener('click', (e) => {
+                e.stopPropagation(); // Останавливаем всплытие события
+                fileInputEl.click();
+            });
+
+            // Submit settings with board selector support
+            submitButton.addEventListener('click', async () => {
+                const selectedQuestionnaireId = currentQuestionnaireEl.value;
+                console.log('💾 Попытка сохранить настройки с ID анкеты:', selectedQuestionnaireId);
+
+                if (!selectedQuestionnaireId) {
+                    showLocalAlert('current-questionnaire-status', 'Пожалуйста, выберите анкету для использования', 'danger');
+                    return;
+                }
+
+                try {
+                    hideLocalAlert('current-questionnaire-status');
+                    
+                    const settingsToSave = {
+                        selectedQuestionnaireId: selectedQuestionnaireId
+                    };
+                    console.log('💾 Сохраняем настройки:', settingsToSave);
+                    
+                    // Check if bulk save is enabled
+                    const applyToAllCheckbox = document.getElementById('apply-to-all-boards');
+                    const selectedBoardSelect = document.getElementById('selected-board');
+                    
+                    if (applyToAllCheckbox && applyToAllCheckbox.checked) {
+                        // Bulk save to all boards in space
+                        const spaceInfo = window.currentSpaceInfo;
+                        if (!spaceInfo) {
+                            showLocalAlert('current-questionnaire-status', 'Не удалось определить информацию о пространстве', 'danger');
+                            return;
+                        }
+                        
+                        // Show confirmation dialog
+                        const boardCount = spaceInfo.boards ? spaceInfo.boards.length : 0;
+                        const confirmed = confirm(`Вы уверены, что хотите применить эту анкету ко всем ${boardCount} доскам в пространстве "${spaceInfo.space_name}"?`);
+                        
+                        if (!confirmed) {
+                            return;
+                        }
+                        
+                        console.log('🔄 Массовое сохранение для всех досок в пространстве:', spaceInfo.space_name);
+                        
+                        // Collect board IDs from spaceInfo
+                        const boardIds = spaceInfo.boards.map(board => board.id);
+                        console.log('📋 Board IDs для массового сохранения:', boardIds);
+                        
+                        const bulkResponse = await HRAddonUtils.apiFetch(`${apiUrl}/api/board-settings/space/${spaceInfo.space_id}/bulk/questionnaire`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                questionnaire_id: parseInt(selectedQuestionnaireId),
+                                board_ids: boardIds
+                            })
+                        }, window.iframe);
+                        
+                        if (!bulkResponse.ok) {
+                            const errorData = await bulkResponse.json();
+                            throw new Error(`Bulk Save API Error: ${errorData.detail || bulkResponse.statusText}`);
+                        }
+                        
+                        const bulkResult = await bulkResponse.json();
+                        console.log('✅ Массовое сохранение завершено:', bulkResult);
+                        
+                        // Show detailed results
+                        const successCount = bulkResult.successful_saves;
+                        const totalCount = bulkResult.total_boards;
+                        
+                        iframe.closePopup();
+                        iframe.showSnackbar(`Настройки применены к ${successCount} из ${totalCount} досок`, 'success');
+                        
+                    } else {
+                        // Single board save
+                        let targetBoardId;
+                        
+                        if (selectedBoardSelect && selectedBoardSelect.value) {
+                            // Use selected board from selector
+                            targetBoardId = parseInt(selectedBoardSelect.value);
+                            console.log('💾 Сохраняем для выбранной доски:', targetBoardId);
+                        } else {
+                            // Fallback to current board from SDK
+                            const context = iframe.getContext();
+                            if (context && context.board_id) {
+                                targetBoardId = context.board_id;
+                                console.log('💾 Сохраняем для текущей доски из SDK:', targetBoardId);
+                            } else {
+                                throw new Error('Не удалось определить целевую доску для сохранения');
+                            }
+                        }
+                        
+                        // 1. Save to Kaiten SDK (for backward compatibility)
+                        await iframe.setSettings(settingsToSave);
+                        console.log('✅ Настройки сохранены в Kaiten SDK');
+                        
+                        // 2. Save to our database via API
+                        const saveResponse = await HRAddonUtils.apiFetch(`${apiUrl}/api/board-settings/board/${targetBoardId}/questionnaire`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                questionnaire_id: parseInt(selectedQuestionnaireId)
+                            })
+                        }, window.iframe);
+                        
+                        if (!saveResponse.ok) {
+                            const errorData = await saveResponse.json();
+                            throw new Error(`API Error: ${errorData.detail || saveResponse.statusText}`);
+                        }
+                        
+                        const saveResult = await saveResponse.json();
+                        console.log('✅ Настройки сохранены в базу данных:', saveResult);
+                        
+                        iframe.closePopup();
+                        iframe.showSnackbar('Настройки успешно сохранены!', 'success');
+                    }
+                    
+                } catch (error) {
+                    console.error('❌ Ошибка при сохранении настроек:', error);
+                    showLocalAlert('current-questionnaire-status', 'Ошибка при сохранении настроек: ' + error.message, 'danger');
+                }
+            });
+            
+            // Mark render as completed
+            window.renderInProgress = false;
+            window.renderCompleted = true;
+            console.log('✅ === ИНИЦИАЛИЗАЦИЯ ЗАВЕРШЕНА ===');
+        }
+
+        async function loadQuestionnaireForBoard(boardId) {
+            try {
+                console.log('📋 Загружаем анкету для доски:', boardId);
+                
+                const boardResponse = await HRAddonUtils.apiFetch(`${apiUrl}/api/board-settings/board/${boardId}/questionnaire`, {}, window.iframe);
+                
+                if (boardResponse.ok) {
+                    const boardData = await boardResponse.json();
+                    const questionnaireId = boardData.questionnaire_id;
+                    
+                    if (questionnaireId) {
+                        console.log('✅ Найдена настроенная анкета для доски:', questionnaireId);
+                        currentQuestionnaireEl.value = questionnaireId;
+                        hideLocalAlert('current-questionnaire-status');
+                    } else {
+                        console.log('ℹ️ Для доски не настроена анкета');
+                        currentQuestionnaireEl.value = '';
+                        const boardName = getBoardNameById(boardId) || boardId;
+                        showLocalAlert('current-questionnaire-status', 
+                            `Для доски "${boardName}" не настроена анкета. Выберите анкету из списка ниже.`, 
+                            'info');
+                    }
+                } else {
+                    console.log('⚠️ Не удалось загрузить настройки доски:', boardResponse.status);
+                    currentQuestionnaireEl.value = '';
+                    const boardName = getBoardNameById(boardId) || boardId;
+                    showLocalAlert('current-questionnaire-status', 
+                        `Не удалось загрузить настройки для доски "${boardName}". Выберите анкету из списка.`, 
+                        'warning');
+                }
+            } catch (error) {
+                console.error('❌ Ошибка при загрузке анкеты для доски:', error);
+                currentQuestionnaireEl.value = '';
+                const boardName = getBoardNameById(boardId) || boardId;
+                showLocalAlert('current-questionnaire-status', 
+                    `Ошибка загрузки настроек доски "${boardName}": ${error.message}`, 
+                    'danger');
+            }
+        }
+
+        // Helper: get board name by id from loaded space info
+        function getBoardNameById(boardId) {
+            try {
+                const space = window.currentSpaceInfo;
+                if (!space || !Array.isArray(space.boards)) return null;
+                const found = space.boards.find(b => String(b.id) === String(boardId));
+                return found ? (found.name || found.title || null) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function restoreSelectedQuestionnaire() {
+            try {
+                console.log('🔄 Восстанавливаем выбранную анкету...');
+                
+                // Приоритет 1: Если есть выбранная доска в селекторе, используем её
+                const selectedBoardEl = document.getElementById('selected-board');
+                if (selectedBoardEl && selectedBoardEl.value) {
+                    console.log('📋 Используем выбранную доску из селектора:', selectedBoardEl.value);
+                    await loadQuestionnaireForBoard(selectedBoardEl.value);
+                    return;
+                }
+                
+                // Приоритет 2: Текущая доска из SDK контекста
+                let questionnaireIdFromBoard = null;
+                try {
+                    const context = iframe.getContext();
+                    const boardId = context?.board_id;
+                    
+                    if (boardId) {
+                        console.log('🔄 Загружаем настройки для текущей доски из SDK:', boardId);
+                        const boardResponse = await HRAddonUtils.apiFetch(`${apiUrl}/api/board-settings/board/${boardId}/questionnaire`, {}, window.iframe);
+                        
+                        if (boardResponse.ok) {
+                            const boardData = await boardResponse.json();
+                            questionnaireIdFromBoard = boardData.questionnaire_id;
+                            console.log('✅ Настройка доски загружена:', questionnaireIdFromBoard);
+                        }
+                    }
+                } catch (boardError) {
+                    console.log('⚠️ Не удалось загрузить настройки доски:', boardError);
+                }
+                
+                // Приоритет 3: Fallback к старым настройкам SDK
+                const [response] = await iframe.getSettings();
+                
+                const questionnaireId = questionnaireIdFromBoard || (response && response.selectedQuestionnaireId);
+                
+                if (questionnaireId) {
+                    console.log('🎯 Устанавливаем selectedQuestionnaireId:', questionnaireId);
+                    currentQuestionnaireEl.value = questionnaireId;
+                    console.log('✅ Значение dropdown после установки:', currentQuestionnaireEl.value);
+                } else {
+                    console.log('❌ selectedQuestionnaireId не найден при восстановлении');
+                }
+            } catch (error) {
+                console.error('❌ Ошибка при восстановлении выбранной анкеты:', error);
+            }
+        }
+
+        async function loadBoardSelector() {
+            console.log('🏢 === ЗАГРУЗКА СЕЛЕКТОРА ДОСОК ===');
+            console.log('🔍 window.currentSpaceId =', window.currentSpaceId);
+            
+            // Если нет space_id, скрываем селектор
+            if (!window.currentSpaceId) {
+                console.log('⚠️ Space ID не найден, скрываем селектор досок');
+                document.getElementById('board-selector-section').style.display = 'none';
+                return;
+            }
+            
+            try {
+                // Показать загрузку
+                const statusEl = document.getElementById('board-selector-status');
+                if (statusEl) {
+                    statusEl.innerHTML = '<div class="alert alert-info">Загрузка досок пространства...</div>';
+                }
+                
+                // Получаем токен из LocalStorage (тот же механизм, что в опроснике)
+                const tokenStatus = await HRAddonUtils.checkTokenStatus(iframe);
+                console.log('🔑 Статус токена:', tokenStatus);
+                
+                if (!tokenStatus.hasToken) {
+                    console.log('⚠️ Токен не найден');
+                    if (statusEl) {
+                        statusEl.innerHTML = `
+                            <div class="alert alert-warning">
+                                <strong>⚠️ Требуется настройка токена</strong><br>
+                                Для работы с селектором досок настройте API токен в опроснике.
+                            </div>
+                        `;
+                    }
+                    return;
+                }
+                
+                console.log('✅ Токен найден, загружаем доски');
+                
+                // Подготавливаем данные для запроса (space_id передается в URL!)
+                const requestData = {
+                    encrypted_token: tokenStatus.tokenData.encrypted_token,
+                    domain: tokenStatus.tokenData.domain,
+                    user_id: tokenStatus.tokenData.user_id
+                };
+                
+                console.log('📤 Отправляем запрос для space_id:', window.currentSpaceId, {
+                    user_id: requestData.user_id,
+                    domain: requestData.domain
+                });
+                
+                // Вызываем новый API endpoint для получения досок пространства
+                const response = await HRAddonUtils.apiFetch(`${apiUrl}/api/kaiten/space/${window.currentSpaceId}/boards`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(requestData)
+                }, window.iframe);
+                
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    let errorMessage = response.statusText;
+                    
+                    if (errorData.detail) {
+                        if (Array.isArray(errorData.detail)) {
+                            // Pydantic validation errors
+                            errorMessage = errorData.detail.map(err => `${err.loc.join('.')}: ${err.msg}`).join(', ');
+                        } else {
+                            errorMessage = errorData.detail;
+                        }
+                    }
+                    
+                    console.error('❌ API Error Response:', errorData);
+                    throw new Error(`API Error: ${errorMessage}`);
+                }
+                
+                const spaceData = await response.json();
+                console.log('✅ Данные пространства загружены:', spaceData);
+                
+                // Сохраняем информацию о пространстве
+                window.currentSpaceInfo = spaceData;
+                
+                // Показываем информацию о пространстве
+                document.getElementById('space-info').innerHTML = `
+                    <strong>Пространство ID: ${spaceData.space_id}</strong> (${spaceData.total_boards} досок)
+                `;
+                
+                // Заполняем селектор досок
+                const boardSelector = document.getElementById('selected-board');
+                boardSelector.innerHTML = '<option value="">Выберите доску для настройки</option>';
+                
+                spaceData.boards.forEach(board => {
+                    const option = document.createElement('option');
+                    option.value = board.id;
+                    option.textContent = board.name;
+                    boardSelector.appendChild(option);
+                });
+
+                // If there are boards and no board is preselected, default to the first board
+                if (spaceData.boards.length > 0 && (!boardSelector.value || boardSelector.value === '')) {
+                    // Ensure we set the value as a string (option values are strings)
+                    boardSelector.value = String(spaceData.boards[0].id);
+                    console.log('ℹ️ Defaulting selected board to first board:', boardSelector.value);
+                }
+                
+                // Add event listener for board selector changes
+                boardSelector.addEventListener('change', async function() {
+                    const selectedBoardId = boardSelector.value;
+                    console.log('🏢 Board selection changed to:', selectedBoardId);
+                    
+                    if (selectedBoardId) {
+                        // Load questionnaire settings for the selected board
+                        await loadQuestionnaireForBoard(selectedBoardId);
+                    } else {
+                        // Clear questionnaire selection if no board selected
+                        currentQuestionnaireEl.value = '';
+                        console.log('🔄 Cleared questionnaire selection (no board selected)');
+                    }
+                });
+                
+                // Load questionnaire for the initially selected board
+                if (boardSelector.value) {
+                    await loadQuestionnaireForBoard(boardSelector.value);
+                }
+                
+                // Показываем селектор
+                document.getElementById('board-selector-section').style.display = 'block';
+                console.log('✅ Селектор досок загружен успешно');
+                
+                // Убираем сообщение о загрузке
+                if (statusEl) {
+                    statusEl.innerHTML = '';
+                }
+                
+            } catch (error) {
+                console.error('❌ Ошибка загрузки селектора досок:', error);
+                
+                // Если токен истёк - показываем форму ввода
+                if (error.message === 'TOKEN_EXPIRED') {
+                    console.warn('🔐 Токен истёк, показываем форму ввода');
+                    const userInfo = HRAddonUtils.getUserInfo(iframe);
+                    HRAddonUtils.showTokenSetupForm(
+                        iframe,
+                        userInfo,
+                        // onSuccess - перезагружаем ВСЁ
+                        async () => {
+                            console.log('✅ Токен сохранен, перезагружаем настройки');
+                            await loadQuestionnaires();
+                            await loadBoardSelector();
+                        },
+                        // onCancel - ничего не делаем
+                        null
+                    );
+                    return;
+                }
+                
+                // Показываем селектор с сообщением об ошибке (не скрываем!)
+                document.getElementById('board-selector-section').style.display = 'block';
+                
+                // Показываем пользователю дружелюбное сообщение об ошибке
+                const statusEl = document.getElementById('board-selector-status');
+                if (statusEl) {
+                    statusEl.innerHTML = `
+                        <div class="alert alert-danger">
+                            <strong>⚠️ Ошибка обращения к серверу</strong><br>
+                            Не удалось загрузить список досок. Попробуйте позднее или обратитесь к администратору.<br>
+                            <small>Техническая информация: ${error.message}</small>
+                        </div>
+                    `;
+                }
+                
+                // Показываем пустой селектор с сообщением об ошибке
+                const boardSelector = document.getElementById('selected-board');
+                boardSelector.innerHTML = '<option value="">Ошибка загрузки досок</option>';
+            }
+        }
+        
+        async function getUserToken() {
+            try {
+                console.log('🔐 Получаем сохраненный токен пользователя...');
+                
+                // Используем тот же механизм, что и в hr-questionnaire
+                const tokenStatus = await HRAddonUtils.checkTokenStatus(iframe);
+                console.log('🔑 Статус токена:', tokenStatus);
+                debugger;
+                if (tokenStatus.hasToken && tokenStatus.tokenData && tokenStatus.tokenData.encrypted_token) {
+                    console.log('✅ Токен найден в хранилище');
+                    return tokenStatus.tokenData.encrypted_token;
+                } else {
+                    console.log('❌ Токен не найден в хранилище');
+                    throw new Error('Токен не настроен. Пожалуйста, сначала настройте токен в анкете.');
+                }
+                
+            } catch (error) {
+                console.error('❌ Ошибка получения токена:', error);
+                throw error; // Re-throw to handle in calling functions
+            }
+        }
+
+        async function loadQuestionnaires() {
+            try {
+                hideLocalAlert('questionnaires-list-status');
+                console.log('🔧 Загружаем анкеты с URL:', `${apiUrl}/api/questionnaires/`);
+                
+                const response = await HRAddonUtils.apiFetch(addCacheBuster(`${apiUrl}/api/questionnaires/`), {}, window.iframe);
+                
+                console.log('📡 Ответ сервера:', response.status, response.statusText);
+                
+                // Check if response is ok
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('📄 Полученные данные:', data);
+                
+                questionnaires = data.questionnaires || data; // Handle both response formats
+                console.log('📋 Список анкет:', questionnaires);
+                
+                // Check if currently selected questionnaire still exists
+                const currentSelectedId = currentQuestionnaireEl.value;
+                console.log('🔍 Проверяем выбранную анкету ID:', currentSelectedId);
+                
+                let selectedQuestionnaireExists = false;
+                
+                if (currentSelectedId) {
+                    selectedQuestionnaireExists = questionnaires.some(q => {
+                        const matches = q.id.toString() === currentSelectedId.toString();
+                        console.log(`🔍 Сравнение: анкета ID ${q.id} (${typeof q.id}) === выбранная ${currentSelectedId} (${typeof currentSelectedId}) = ${matches}`);
+                        return matches;
+                    });
+                    
+                    console.log('✅ Анкета существует:', selectedQuestionnaireExists);
+                    
+                    if (!selectedQuestionnaireExists) {
+                        // Reset selection if questionnaire was deleted
+                        currentQuestionnaireEl.value = "";
+                        // Clear the setting in Kaiten
+                        try {
+                            await iframe.setSettings({});
+                        } catch (settingError) {
+                            console.error('Error clearing settings:', settingError);
+                        }
+                        
+                        showLocalAlert('questionnaires-list-status', 
+                            '⚠️ Выбранная ранее анкета была удалена или изменена. Выберите новую анкету из списка ниже или загрузите файл анкеты.', 
+                            'warning'
+                        );
+                    }
+                }
+                
+                // Update select options  
+                currentQuestionnaireEl.innerHTML = '<option value="">Выберите анкету</option>';
+                questionnaires.forEach(q => {
+                    const option = document.createElement('option');
+                    option.value = q.id;
+                    option.textContent = q.name;
+                    currentQuestionnaireEl.appendChild(option);
+                });
+                
+                // Восстанавливаем выбранное значение из настроек (после того как dropdown заполнен)
+                await restoreSelectedQuestionnaire();
+
+                // Update questionnaires list
+                if (questionnaires.length === 0) {
+                    questionnairesListEl.innerHTML = '<p style="color: #666; font-size: 12px; margin: 8px 0;">Нет загруженных анкет</p>';
+                    return;
+                }
+
+                questionnairesListEl.innerHTML = questionnaires.map(q => `
+                    <div class="questionnaire-item">
+                        <div class="questionnaire-info">
+                            <div class="questionnaire-name">${q.name}</div>
+                            <div class="questionnaire-meta">
+                                Версия: ${q.version_num} | 
+                                Шагов: ${q.steps_count} | 
+                                Создано: ${new Date(q.created_at).toLocaleDateString('ru')}
+                            </div>
+                        </div>
+                        <div class="questionnaire-actions">
+                            <button class="addon-btn" onclick="downloadQuestionnaire(${q.id})">
+                                Скачать
+                            </button>
+                            <button class="addon-btn" onclick="deleteQuestionnaire(${q.id}, '${q.name}')" 
+                                    style="background: #dc3545;">
+                                Удалить
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                console.log('🏁 Завершение loadQuestionnaires, итоговое значение dropdown:', currentQuestionnaireEl.value);
+            } catch (error) {
+                console.error('Error loading questionnaires:', error);
+                
+                // Если токен истёк - показываем форму ввода
+                if (error.message === 'TOKEN_EXPIRED') {
+                    console.warn('🔐 Токен истёк, показываем форму ввода');
+                    const userInfo = HRAddonUtils.getUserInfo(iframe);
+                    HRAddonUtils.showTokenSetupForm(
+                        iframe,
+                        userInfo,
+                        // onSuccess - перезагружаем ВСЁ
+                        async () => {
+                            console.log('✅ Токен сохранен, перезагружаем настройки');
+                            await loadQuestionnaires();
+                            await loadBoardSelector();
+                        },
+                        // onCancel - ничего не делаем
+                        null
+                    );
+                    return;
+                }
+                
+                // Show user-friendly error message
+                questionnairesListEl.innerHTML = `
+                    <div style="padding: 16px; text-align: center; color: #666;">
+                        <div style="margin-bottom: 12px;">
+                            ⚠️ Не удалось загрузить список анкет
+                        </div>
+                        <div style="font-size: 14px; margin-bottom: 16px;">
+                            Проверьте подключение к серверу или перезагрузите страницу
+                        </div>
+                        <button onclick="loadQuestionnaires()" class="addon-btn" style="margin-right: 8px;">
+                            🔄 Повторить загрузку
+                        </button>
+                    </div>
+                `;
+                
+                // Clear the questionnaire selection
+                currentQuestionnaireEl.innerHTML = '<option value="">Выберите анкету</option>';
+                
+                showLocalAlert('questionnaires-list-status', 
+                    'Ошибка при загрузке списка анкет. Попробуйте перезагрузить страницу или загрузить новую анкету.', 
+                    'warning'
+                );
+            }
+        }
+
+        async function handleFileUpload(file, overwrite = false) {
+            console.log('handleFileUpload called with:', file.name, 'overwrite:', overwrite);
+            
+            // Скрываем предыдущие сообщения
+            hideLocalAlert('upload-status');
+            
+            // Если название не введено, используем имя файла
+            let name = questionnaireNameEl.value.trim();
+            if (!name) {
+                name = file.name.replace(/\.[^/.]+$/, ""); // убираем расширение
+                questionnaireNameEl.value = name;
+            }
+
+            if (!file.name.endsWith('.json')) {
+                showLocalAlert('upload-status', 'Поддерживаются только JSON файлы', 'danger');
+                return;
+            }
+
+            try {
+                // Показываем прогресс
+                showProgress('upload-progress');
+                
+                console.log('Uploading file with name:', name);
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('name', name);
+                formData.append('overwrite', overwrite.toString());
+
+                const response = await HRAddonUtils.apiFetch(`${apiUrl}/api/questionnaires/upload`, {
+                    method: 'POST',
+                    body: formData
+                }, window.iframe);
+
+                const result = await response.json();
+                console.log('Upload response:', result);
+
+                // Скрываем прогресс
+                hideProgress('upload-progress');
+
+                if (response.ok) {
+                    if (result.success) {
+                        const versionText = result.version ? ` (v${result.version})` : '';
+                        const message = result.message || `Анкета загружена успешно${versionText}`;
+                        showLocalAlert('upload-status', message, 'success');
+                        questionnaireNameEl.value = '';
+                        fileInputEl.value = '';
+                        await loadQuestionnaires();
+                    } else if (result.requires_confirmation) {
+                        // Показываем диалог подтверждения для создания новой версии
+                        const existing = result.existing_questionnaire;
+                        const confirmMessage = `Анкета "${existing.name}" уже существует (версия ${existing.version_num}).\n\nВы хотите создать новую версию?`;
+                        
+                        if (confirm(confirmMessage)) {
+                            // Пользователь подтвердил - создаем новую версию
+                            await handleFileUpload(file, true);
+                        } else {
+                            showLocalAlert('upload-status', 'Загрузка отменена', 'info');
+                        }
+                    }
+                } else {
+                    showLocalAlert('upload-status', result.detail, 'danger');
+                }
+            } catch (error) {
+                hideProgress('upload-progress');
+                console.error('Upload error:', error);
+                showLocalAlert('upload-status', 'Ошибка при загрузке файла: ' + error.message, 'danger');
+            }
+        }
+
+        async function downloadQuestionnaire(id) {
+            try {
+                console.log('📥 Скачивание анкеты ID:', id);
+                
+                // Используем apiFetch для авторизованного запроса
+                const response = await HRAddonUtils.apiFetch(`${apiUrl}/api/questionnaires/${id}/download`, {
+                    method: 'GET'
+                }, window.iframe);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                // Получаем JSON данные
+                const data = await response.json();
+                
+                // Создаём blob из JSON
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                
+                // Создаём ссылку для скачивания
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `questionnaire_${id}.json`;
+                document.body.appendChild(a);
+                a.click();
+                
+                // Очистка
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+                
+                console.log('✅ Анкета скачана успешно');
+                
+            } catch (error) {
+                console.error('❌ Ошибка скачивания анкеты:', error);
+                alert('Ошибка при скачивании анкеты: ' + error.message);
+            }
+        }
+
+        async function deleteQuestionnaire(id, name) {
+            if (!confirm(`Вы уверены, что хотите удалить анкету "${name}"?`)) {
+                return;
+            }
+
+            try {
+                hideLocalAlert('questionnaires-list-status');
+                
+                const response = await HRAddonUtils.apiFetch(`${apiUrl}/api/questionnaires/${id}`, {
+                    method: 'DELETE'
+                }, window.iframe);
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showLocalAlert('questionnaires-list-status', `Анкета "${name}" удалена`, 'success');
+                    await loadQuestionnaires();
+                } else {
+                    showLocalAlert('questionnaires-list-status', result.detail, 'danger');
+                }
+            } catch (error) {
+                showLocalAlert('questionnaires-list-status', 'Ошибка при удалении: ' + error.message, 'danger');
+            }
+        }
+
+        function showLocalAlert(elementId, message, type) {
+            const alert = document.getElementById(elementId);
+            alert.className = `local-alert ${type}`;
+            alert.textContent = message;
+            alert.style.display = 'block';
+
+            // Автоматически скрываем через 5 секунд для успешных сообщений
+            if (type === 'success') {
+                setTimeout(() => {
+                    alert.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        function hideLocalAlert(elementId) {
+            const alert = document.getElementById(elementId);
+            alert.style.display = 'none';
+        }
+
+        function showProgress(elementId) {
+            const progress = document.getElementById(elementId);
+            progress.style.display = 'block';
+        }
+
+        function hideProgress(elementId) {
+            const progress = document.getElementById(elementId);
+            progress.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,69 @@
+<!--
+    Шаблон письма: Уведомление кадровику о планируемом трудоустройстве
+    
+    Используется для уведомления кадровика о новом сотруднике.
+    
+    Переменные:
+    - start_date: Дата начала работы
+    - candidate_name: ФИО кандидата
+    - position: Должность кандидата
+    - department: Подразделение
+    - candidate_phone: Телефон кандидата
+    - candidate_email: Email кандидата
+    - recruiter_name: ФИО рекрутера
+    
+    Тема письма: "Трудоустройство [ФИО кандидата] с [дата]"
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body style="margin: 0; padding: 0; 
+    background-color: #f5f7fa;">
+    <div class="email-wrapper" style="background-color: rgba(255, 255, 255, 0.95);">
+        <!-- Шапка -->
+        <div class="header">
+            <h1 class="main-title">Трудоустройство</h1>
+            <p class="subtitle">нового сотрудника</p>
+        </div>        
+        <!-- Основной контент -->
+        <div class="content">
+            <p class="greeting">Добрый день.</p>
+            
+            <div class="info-box">
+                <p class="info-item">
+                    С <strong>{start_date}</strong> планируется трудоустройство нового сотрудника 
+                    <strong>{candidate_name}</strong> в должности <strong>{position}</strong>.
+                </p>
+                
+                <p class="info-item">
+                    <strong>Личные данные:</strong><br>
+                    • Телефон: {candidate_phone}<br>
+                    • Эл. почта: {candidate_email}
+                </p>
+            </div>
+            
+            <p class="text-block">
+                <strong>Прошу принять в работу.</strong>
+            </p>
+            
+            <div class="contact-block">
+                <p class="contact-name">С уважением,</p>
+                <p class="contact-name">{recruiter_name}</p>
+                <p class="contact-role">HR-специалист Example Company</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+        
+        <!-- Простой футер -->
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>

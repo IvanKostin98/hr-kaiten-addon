@@ -1,0 +1,86 @@
+<!--
+    Шаблон письма: Поздравление с окончанием испытательного срока
+    
+    Используется для поздравления с успешным прохождением испытательного срока.
+    
+    Переменные:
+    - candidate_first_name: Имя кандидата
+    - candidate_name: ФИО кандидата (опционально)
+    - recruiter_name: ФИО рекрутера
+    
+    Тема письма: "Поздравляем с окончанием испытательного срока!"
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body style="margin: 0; padding: 0; 
+    background-color: #f5f7fa;">
+    <div class="email-wrapper" style="background-color: rgba(255, 255, 255, 0.95);">
+        <!-- Шапка с изображением -->
+        <div class="header">
+            <!-- <div class="hero-section">
+                <div class="hero-illustration">
+                    <img src="cid:end_adaptation" alt="Окончание адаптации" />
+                </div>
+            </div> -->
+            <h1 class="main-title">Поздравляем!</h1>
+            <p class="subtitle">испытательный срок пройден</p>
+        </div>
+        
+        <!-- Основной контент -->
+        <div class="content">
+            <p class="greeting">{candidate_first_name}, привет!</p>
+            
+            <p class="text-block">
+                Поздравляем тебя с окончанием испытательного срока!
+                Это важный и волнительный этап, и мы рады, что он пройден успешно!
+            </p>
+            
+            <div class="info-box">
+                <p class="info-box-title">🎯 Наши общие ценности:</p>
+                <p class="text-block">
+                    Пусть наши общие ценности и дальше будут для тебя ориентиром чтобы двигаться вместе легко и эффективно:
+                </p>
+                
+                <p class="info-item">
+                    <strong>Сила команды.</strong> Не стесняйся предлагать помощь и обращаться за ней, ты всегда можешь рассчитывать на поддержку коллег, а мы — на твою. Помни, что ты никогда не останешься один с задачей.
+                </p>
+                
+                <p class="info-item">
+                    <strong>Непрерывное развитие.</strong> Не останавливайся на достигнутом! Делись идеями, берись за новые вызовы, не бойся задавать вопросы и предлагай улучшения. Мы поддержим твой профессиональный рост.
+                </p>
+                
+                <p class="info-item">
+                    <strong>Страсть к результату.</strong> Стремись не просто выполнять задачи, а видеть реальное влияние своей работы, понимать, как твой вклад может повлиять на результат.
+                </p>
+            </div>
+            
+            <p class="text-block">
+                Ещё раз поздравляем с этим важным этапом! Желаем тебе уверенности, интересных задач и продуктивной работы в нашей дружной команде!
+            </p>
+            
+            <p class="text-block">
+                <em>P.S. Если возникнут вопросы или понадобится совет — мы всегда рядом и готовы помочь!</em>
+            </p>
+            
+            <div class="contact-block">
+                <p class="contact-name">С уважением,</p>
+                <p class="contact-name">{recruiter_name}</p>
+                <p class="contact-role">HR-специалист Example Company</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+        
+        <!-- Простой футер -->
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>

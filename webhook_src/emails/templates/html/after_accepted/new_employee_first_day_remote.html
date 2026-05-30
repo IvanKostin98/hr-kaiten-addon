@@ -1,0 +1,88 @@
+<!--
+    Шаблон письма: Первый рабочий день (удалённый режим)
+    
+    Используется при принятии оффера кандидатом (колонка "Кандидат принял оффер").
+    Отправляется новому сотруднику при режиме работы "Удаленный".
+    
+    Переменные:
+    - candidate_first_name: Имя нового сотрудника
+    - start_date: Дата начала работы (например "Завтра" или "15.01.2026")
+    - kdp_specialist: ФИО специалиста КДП (кадровика)
+    - manager_name: ФИО непосредственного руководителя
+    - recruiter_name: ФИО рекрутера
+    
+    Тема письма: "Первый рабочий день в Example Corp — [Дата]"
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body style="margin: 0; padding: 0; 
+    background-color: #f5f7fa;">
+    <div class="email-wrapper" style="background-color: rgba(255, 255, 255, 0.95);">
+        <!-- Шапка -->
+        <div class="header">
+            <h1 class="main-title">Добро пожаловать в Example Corp!</h1>
+        </div>        
+        <!-- Основной контент -->
+        <div class="content">
+            <p class="greeting">Привет, {candidate_first_name}!</p>
+            
+            <p class="text-block">
+                <strong>{start_date}</strong> начинается твой путь в Example Company. Искренне рады, что ты с нами!
+            </p>
+            
+            <p class="text-block">
+                <strong>📅 Наш план на завтра:</strong>
+            </p>
+
+            <p class="text-block">
+                Специалист по кадрам, <strong>{kdp_specialist}</strong>, удалённо поможет оформить все кадровые документы.
+            </p>
+            
+            <p class="text-block">
+                IT-специалист удалённо поможет с первоначальной настройкой необходимых программ. <strong>Важно!</strong> Проверь, пожалуйста, SMS на телефоне — тебе придет логин и временный пароль для входа. Если сообщения нет — напиши мне. Телефон горячей линии тех. поддержки: 8-800-000-00-00
+            </p>
+            
+            <p class="text-block">
+                Первый день начнётся с установочной онлайн-встречи в Яндекс.Телемост. Мы выслали тебе приглашение со ссылкой.
+            </p>
+            
+            <p class="text-block">
+                Твой руководитель, <strong>{manager_name}</strong>, познакомит тебя с командой и наставником.
+            </p>
+            
+            <p class="text-block">
+                <strong>🛠 Небольшая «разминка» перед стартом (по желанию)</strong><br>
+                Чтобы завтра было ещё комфортнее, ты можешь заранее немного погрузиться в контекст. Это совершенно не обязательно, но может помочь быстрее освоиться:
+            </p>
+            <ul class="text-block" style="margin-left: 20px;">
+                <li>Загляни на наш официальный сайт <a href="https://example.com" style="color: #007bff;" target="_blank">example.com</a>, чтобы узнать больше о компании, наших ценностях и последних новостях.</li>
+                <li>Запиши любые вопросы, которые уже пришли тебе в голову — завтра мы с удовольствием на них ответим!</li>
+            </ul>
+            
+            <p class="text-block" style="margin-top: 20px;">
+                С самыми тёплыми ожиданиями завтрашнего дня,
+            </p>
+            <p class="text-block">Команда Example Corp</p>
+            
+            <div class="contact-block">
+                <p class="contact-name">С уважением,</p>
+                <p class="contact-name">{recruiter_name}</p>
+                <p class="contact-role">HR-специалист Example Company</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+        
+        <!-- Простой футер -->
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>

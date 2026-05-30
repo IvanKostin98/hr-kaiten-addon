@@ -1,0 +1,66 @@
+<!--
+    Шаблон письма: Запрос на согласование оффера
+    
+    Используется для отправки оффера на согласование руководителю (колонка "Оффер на согласовании").
+    
+    Переменные:
+    - manager_name: Имя руководителя
+    - candidate_name: ФИО кандидата
+    - position: Название должности
+    - hr_name: ФИО HR-специалиста
+    
+    Тема письма: определяется в коде
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <!-- Шапка -->
+        <div class="header">
+            <h1 class="main-title">Миссия выполнена:</h1>
+            <p class="subtitle">найден идеальный кандидат</p>
+        </div>
+        
+        <!-- Основной контент -->
+        <div class="content">
+            <p class="greeting">Коллеги, добрый день!</p>
+            
+            <p class="text-block">
+                Хорошие новости - мы на финишной прямой!
+            </p>
+            
+            <div class="info-box">
+                <p class="info-item">
+                    Прошу согласовать оффер для <strong>{candidate_name}</strong> на позицию <strong>{position}</strong>.
+                </p>
+                
+                <p class="info-item">
+                    Предполагаемая дата выхода <strong>{start_date}</strong>.
+                </p>
+            </div>
+            
+            <p class="text-block">
+                Благодарю за совместную работу над этим поиском, вовлеченность и конструктивную обратную связь на всех этапах.
+            </p>
+            
+            <div class="contact-block">
+                <p class="contact-name">С уважением,</p>
+                <p class="contact-name">{recruiter_name}</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+        
+        <!-- Простой футер -->
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>

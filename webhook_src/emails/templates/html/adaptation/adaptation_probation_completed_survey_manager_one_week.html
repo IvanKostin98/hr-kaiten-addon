@@ -1,0 +1,61 @@
+<!--
+    Шаблон письма: Опрос руководителя после 1 недели работы нового сотрудника
+    
+    Используется для сбора обратной связи от руководителя после первой недели работы нового сотрудника.
+    
+    Переменные:
+    - manager_name: Имя руководителя
+    - candidate_name: Имя кандидата
+    - recruiter_name: ФИО рекрутера
+    
+    Тема письма: "Обратная связь по первой неделе работы [Имя кандидата]"
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body style="margin: 0; padding: 0; 
+    background-color: #f5f7fa;">
+    <div class="email-wrapper" style="background-color: rgba(255, 255, 255, 0.95);">
+        <!-- Шапка -->
+        <div class="header">
+            <h1 class="main-title">Обратная связь</h1>
+            <p class="subtitle">первая неделя работы</p>
+        </div>
+        
+        <!-- Основной контент -->
+        <div class="content">
+            <p class="greeting">{manager_name}, добрый день!</p>
+            
+            <p class="text-block">
+                Направляем <a href="https://forms.example.com/survey/probation-one-week" target="_blank">ссылку</a> на быстрый опрос по итогам 1 недели работы <strong>{candidate_name}</strong>!
+            </p>
+            
+            <p class="text-block">
+                Ваши ответы помогут нам лучше понимать процесс адаптации новичков и своевременно корректировать их интеграцию в команду.
+            </p>
+            
+            <p class="text-block">
+                Спасибо за обратную связь!
+            </p>
+            
+            <div class="contact-block">
+                <p class="contact-name">С уважением,</p>
+                <p class="contact-name">{recruiter_name}</p>
+                <p class="contact-role">HR-специалист Example Company</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+        
+        <!-- Простой футер -->
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>

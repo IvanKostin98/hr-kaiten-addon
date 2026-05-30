@@ -1,0 +1,80 @@
+<!--
+    Шаблон письма: Информация о первом рабочем дне (Example Plant)
+    
+    Переменные:
+    - candidate_first_name, candidate_name, start_date, position, arrival_time,
+    - hr_name, kdp_specialist, manager_name, hrbp_name, recruiter_name
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body style="margin: 0; padding: 0; 
+    background-color: #f5f7fa;">
+    <div class="email-wrapper" style="background-color: rgba(255, 255, 255, 0.95);">
+        <div class="header">
+            <h1 class="main-title">Добро пожаловать в Example Corp!</h1>
+        </div>
+        <div class="content">
+            <p class="greeting">Привет, {candidate_first_name}!</p>
+
+            <p class="text-block">
+                <strong>{start_date}</strong> у Вас начинается первый рабочий день в компании Example Plant в должности <strong>{position}</strong>. Поздравляем Вас от имени всей компании Example Corp с началом работы!
+            </p>
+
+            <p class="text-block">
+                Мы очень рады Вашему появлению в нашей команде и желаем ярких достижений и легкой адаптации.
+            </p>
+
+            <p class="text-block">
+                Ждем Вас к <strong>{arrival_time}</strong> на заводе по адресу: г. Примерск, ул. Заводская, 14, проходная предприятия. Вам необходимо будет зайти в двухэтажное административное здание и позвонить в отдел персонала.
+            </p>
+
+            <p class="text-block"><strong>1. Ваш официальный прием состоится в этот же день.</strong><br>
+                По оформлению и подписанию документов с Вами будет работать специалист по трудовым отношениям из HR-отдела.
+            </p>
+
+            <p class="text-block"><strong>2. После оформления всех документов и прохождения инструктажа Вас проводят в подразделение.</strong><br>
+                Вашего руководителя зовут {manager_name}. Представление команде и индивидуальный план адаптации для Вас организует непосредственный руководитель.
+            </p>
+
+            <p class="text-block">
+                <strong>3. Список того, что нужно взять с собой, смотрите в памятке.</strong>
+            </p>
+
+            <p class="text-block">
+                Успехов Вам, мы рады видеть Вас в нашей команде Example Corp!
+            </p>
+
+            <p class="text-block">
+                🛠 <strong>Небольшая "разминка" перед стартом (по желанию)</strong><br>
+                Чтобы завтра было еще комфортнее, ты можешь заранее немного погрузиться в контекст. Это совершенно не обязательно, но может помочь быстрее освоиться:
+            </p>
+            <ul class="text-block">
+                <li>Загляни на наш официальный сайт <a href="https://www.example.com/" style="color: #007bff;" target="_blank">https://www.example.com/</a>, чтобы узнать больше о компании, наших ценностях и последних новостях.</li>
+                <li>Запиши любые вопросы, которые уже пришли тебе в голову - завтра мы с удовольствием на них ответим!</li>
+            </ul>
+
+            <p class="text-block" style="margin-top: 20px;">
+                С самыми теплыми ожиданиями завтрашнего дня,
+            </p>
+
+            <div class="contact-block">
+                <p class="contact-name">С уважением,</p>
+                <p class="contact-name">{recruiter_name}</p>
+                <p class="contact-role">HR-специалист Example Company</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>

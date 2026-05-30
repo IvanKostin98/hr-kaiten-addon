@@ -1,0 +1,99 @@
+<!--
+    Шаблон черновика письма: Уведомление руководителя о принятии оффера кандидатом
+    
+    Используется для создания черновика письма руководителю когда кандидат принимает оффер.
+    
+    Переменные:
+    - manager_name: Имя руководителя
+    - candidate_name: ФИО кандидата
+    - position: Название должности
+    - start_date: Дата выхода на работу
+    - hr_name: ФИО HR-специалиста
+    - phone_number: Номер телефона
+    
+    Тема письма: "Отличные новости: [ФИО кандидата] принял оффер!"
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body style="margin: 0; padding: 0; 
+    background-color: #f5f7fa;">
+    <div class="email-wrapper" style="background-color: rgba(255, 255, 255, 0.95);">
+        <!-- Шапка -->
+        <div class="header">
+            <h1 class="main-title">Отличные новости!</h1>
+            <p class="subtitle">Кандидат принял оффер</p>
+        </div>        
+        <!-- Основной контент -->
+        <div class="content">
+            <p class="greeting">Дорогой руководитель!</p>
+            
+            <p class="text-block">
+                {candidate_name}, кандидат на должность {position}, принял наш оффер.<br>
+                Готов присоединиться к команде с {start_date}.<br>
+                Контактный номер телефона кандидата: {phone_number}.
+            </p>
+            
+            <div class="info-box">
+                <p class="dark-orange" style="margin-bottom: 10px;">📋 Этапы, которые HR возьмет на себя:</p>
+                <ul style="margin: 0; padding-left: 20px;">
+                    <li style="margin-bottom: 4px;">Запрос оборудования и базовой учетной записи.</li>
+                    <li style="margin-bottom: 4px;">Встреча и приветствие в первый день.</li>
+                    <li style="margin-bottom: 4px;">Проведение экскурсии по офису.</li>
+                    <li style="margin-bottom: 4px;">Вручение welcome-пакета новичка.</li>
+                    <li style="margin-bottom: 4px;">Выдача пропуска на ресепшене.</li>
+                    <li style="margin-bottom: 0;">Подготовка рабочего места и канцелярии.</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <p class="dark-orange" style="margin-bottom: 10px;">🚀 Ваши действия как руководителя до выхода сотрудника:</p>
+                <ul style="margin: 0; padding-left: 20px;">
+                    <li style="margin-bottom: 4px;">Отправить заявку в ITSM на предоставление узких доступов к системам и ресурсам (пр. CRM, ERP, WMS и другие корпоративные системы и т.д.).</li>
+                    <li style="margin-bottom: 4px;">Подготовить план адаптации, определив задачи и цели на испытательный срок. <strong>Встреча с HR уже запланирована в календаре.</strong></li>
+                    <li style="margin-bottom: 4px;">Назначить наставника из числа опытных членов команды, обсудить с ним его роль и ознакомить с планом адаптации.</li>
+                    <li style="margin-bottom: 0;">Запланировать встречи-знакомства новичка с ключевыми коллегами из смежных отделов, с которыми предстоит тесно взаимодействовать.</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <p class="dark-orange" style="margin-bottom: 10px;">💼 Что важно сделать в первый рабочий день:</p>
+                <ul style="margin: 0; padding-left: 20px;">
+                    <li style="margin-bottom: 4px;">Лично провести вводную беседу  и представить новичка команде.</li>
+                    <li style="margin-bottom: 4px;">Представить наставника, объяснить принципы их взаимодействия.</li>
+                    <li style="margin-bottom: 4px;">Провести краткий брифинг по плану адаптации, обсудить цели  и ответить на вопросы. Время в календаре уже забукировали</li>
+                    <li style="margin-bottom: 4px;">Добавить нового сотрудника в нужные рабочие чаты и почтовые рассылки.</li>
+                    <li style="margin-bottom: 0;">Запланировать совместный обед с командой или наставником для неформального знакомства.</li>
+                </ul>
+            </div>
+            
+            <p class="text-block">
+                Поздравляю с успешным пополнением в команде! Пусть первые шаги новичка в команде будут лёгкими, а совместная работа начнётся быстро и продуктивно.
+            </p>
+            
+            <p class="text-block">
+                Для нас важна обратная связь - пожалуйста, уделите пару минут, чтобы оценить процесс подбора в этом <a href="https://forms.example.com/survey/recruitment-process" target="_blank">опросе</a>.
+            </p>
+            
+            <div class="contact-block">
+                <p class="contact-name">С уважением,</p>
+                <p class="contact-name">{hr_name}</p>
+                <p class="contact-role">HR-специалист Example Company</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+        
+        <!-- Простой футер -->
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,78 @@
+<!--
+    Шаблон письма: Приглашение на финальную встречу по адаптации
+    
+    Используется для приглашения на финальную встречу по итогам адаптации.
+    
+    Переменные:
+    - candidate_first_name: Имя кандидата
+    - candidate_name: ФИО кандидата (опционально)
+    - manager_name: Имя руководителя
+    - recruiter_name: ФИО рекрутера
+    - hrbp_name: ФИО HRBP
+    
+    Тема письма: "Ждём тебя на финальной встрече по адаптации! 🎯"
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* {{ css_content }} */
+    </style>
+</head>
+<body style="margin: 0; padding: 0; 
+    background-color: #f5f7fa;">
+    <div class="email-wrapper" style="background-color: rgba(255, 255, 255, 0.95);">
+        <!-- Шапка -->
+        <div class="header">
+            <h1 class="main-title">Финальная встреча</h1>
+            <p class="subtitle">по адаптации 🎯</p>
+        </div>
+        
+        <!-- Основной контент -->
+        <div class="content">
+            <p class="greeting">{candidate_first_name}, привет!</p>
+            
+            <p class="text-block">
+                Поздравляю с медианой твоего периода адаптации. Прекрасный момент, чтобы оценить достижения, систематизировать опыт и построить планы на будущее.
+            </p>
+
+            <p class="text-block">
+                Давай сделаем это вместе на итоговой встрече с твоим руководителем {manager_name} и HR {hrbp_name}.
+            </p>
+            
+            <p class="text-block">
+                Встреча уже запланирована у тебя в календаре.
+            </p>
+            
+            <div class="info-box">
+                <p class="info-box-title">💡 <strong>Что тебя ждёт:</strong></p>
+                <p class="text-block">
+                    На встрече мы попросим тебя сделать <strong>короткую и живую мини-презентацию</strong> (15 минут) о твоём старте в компании. <strong>Чтобы было проще, мы подготовили для тебя шаблон</strong> с подсказками и структурой.
+                </p>
+            </div>
+            
+            <p class="text-block">
+                Если возникнут вопросы по подготовке - обращайся к руководителю или ко мне, с радостью поможем!
+            </p>
+
+            <p class="text-block">
+                До встречи!
+            </p>
+            
+            <div class="contact-block">
+                <p class="contact-name">С уважением,</p>
+                <p class="contact-name">{recruiter_name}</p>
+                <p class="contact-role">HR-специалист Example Company</p>
+                <div class="logo-company">
+                    <img src="cid:logo-company" alt="Company Logo" />
+                </div>
+            </div>
+        </div>
+        
+        <!-- Простой футер -->
+        <div class="footer-simple"></div>
+    </div>
+</body>
+</html>

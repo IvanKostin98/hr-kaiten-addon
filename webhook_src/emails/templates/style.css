@@ -1,0 +1,273 @@
+/* Дизайн писем Example Corp — корпоративный стиль */
+body { 
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+    color: #2d3748;
+    margin: 0;
+    padding: 0;
+    background: #f5f7fa;
+}
+
+.email-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #ffffff;
+}
+
+/* Шапка письма */
+.header {
+    background: #ffffff;
+    padding: 45px 40px 25px 40px;
+    position: relative;
+    text-align: left;
+}
+
+.main-title {
+    color: #003DA5;
+    font-size: 38px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    line-height: 1.2;
+}
+
+.subtitle {
+    color: #003DA5;
+    font-size: 18px;
+    font-weight: 400;
+    margin: 0;
+}
+
+/* Героическая секция - минимальная */
+.hero-section {
+    background: #E8F1FF;
+    min-height: 70px;
+    position: relative;
+    padding: 15px 40px;
+    text-align: center;
+}
+
+.hero-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 1;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-illustration {
+    position: relative;
+    z-index: 2;
+    max-width: 200px;
+    margin: 0 auto;
+}
+
+.hero-illustration img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Основной контент с паттерном на фоне */
+.content {
+    padding: 0px 40px 40px 40px;
+    background: #ffffff;
+    position: relative;
+}
+
+.content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('cid:hero-pattern');
+    background-size: contain;
+    background-position: center left;
+    background-repeat: no-repeat;
+    opacity: 1;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.greeting {
+    color: #1a1a1a;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+}
+
+.text-block {
+    color: #2d3748;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+    text-align: justify;
+    position: relative;
+    z-index: 1;
+}
+
+/* Информационный блок */
+.info-box {
+    background: #F8FBFF;
+    border-left: 4px solid #003DA5;
+    padding: 8px 20px;
+    margin: 12px 0;
+    border-radius: 8px;
+    position: relative;
+    z-index: 1;
+}
+
+.info-box-title {
+    color: #003DA5;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+}
+
+.info-box .dark-orange {
+    margin-bottom: 8px;
+}
+
+.info-item {
+    color: #2d3748;
+    font-size: 15px;
+    margin: 0 0 8px 0;
+    line-height: 1.6;
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+/* В некоторых шаблонах внутри info-box используется .text-block.
+   Убираем верхний отступ, чтобы не возникала "пустая строка" над текстом. */
+.info-box .text-block {
+    margin: 0;
+}
+
+.info-item strong {
+    color: #003DA5;
+    font-weight: 700;
+}
+
+.info-box ol,
+.info-box ul {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+}
+
+.info-box li {
+    color: #2d3748;
+    font-size: 15px;
+    margin-bottom: 4px;
+    line-height: 1.5;
+}
+
+/* Контактный блок */
+.contact-block {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #E8F1FF;
+    position: relative;
+    z-index: 1;
+}
+
+.contact-name {
+    color: #1a1a1a;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.contact-role {
+    color: #666666;
+    font-size: 14px;
+    font-style: italic;
+}
+
+/* Логотип у подписи */
+.logo-company {
+    position: absolute;
+    right: 0;
+    top: 20px;
+    width: 80px;
+    height: 80px;
+}
+
+.logo-company img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Футер */
+.footer-simple {
+    background: #003DA5;
+    height: 6px;
+    margin-top: 40px;
+}
+
+/* Ссылки */
+a {
+    color: #003DA5;
+    text-decoration: underline;
+}
+
+/* Цвета */
+.orange-text {
+    color: orange;
+}
+
+.dark-orange {
+    color: #FF8C00;
+}
+
+.light-orange {
+    color: #FFB74D;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    .header {
+        padding: 30px 25px 20px 25px;
+    }
+    
+    .main-title {
+        font-size: 28px;
+    }
+    
+    .subtitle {
+        font-size: 16px;
+    }
+    
+    .logo-company {
+        width: 60px;
+        height: 60px;
+        right: 0;
+        top: 15px;
+    }
+    
+    .content {
+        padding: 4px 25px 30px 25px;
+    }
+    
+    .hero-section {
+        padding: 10px 25px;
+        min-height: 50px;
+    }
+    
+    .hero-illustration {
+        max-width: 150px;
+    }
+    
+    .info-box {
+        padding: 6px 16px;
+    }
+}
